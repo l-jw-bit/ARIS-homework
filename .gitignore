@@ -29,3 +29,6 @@ paper/main.fdb_latexmk
 paper/main.fls
 paper/main.log
 paper/main.out
+
+# ---- WorkBuddy 内部数据（不上传）----
+.workbuddy/
