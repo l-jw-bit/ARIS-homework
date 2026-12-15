@@ -20,11 +20,11 @@
 - **度量的底层统计量已有先例**：SGC-VQGAN (2409.06105) Table 1 已量「semantic uniqueness」；Analyzing the Language of Visual Tokens (2411.05001) 的 Part Purity 与含 H(Y|Z) 的 NMI；LEASE (2605.25012) Appendix D 已算 token 条件熵；CLIP-Dissect (2204.10965) 是 CLIP 语义诊断先例。→ 残余 delta 是「纹样域 + CLIP 派生标签 + 纯度↔性能关系」。
 - **方法细节未定**：p(c|k) 的定义、频率混淆（稀有 code 显得「完美纯净」）、TiTok 无固定 latent↔patch 对应。
 
-## 需 reviewer 审阅的 artifact（绝对路径）
+## 需 reviewer 审阅的 artifact（仓库内相对路径）
 
-- `/Users/mr.liufiles/ARIS/idea-stage/docs/research_contract.md` — Selected Idea + Core Claims + Method Summary + Experiment Design
-- `/Users/mr.liufiles/ARIS/idea-stage/NOVELTY_CHECK.md` — Phase C cross-model novelty verdict
-- `/Users/mr.liufiles/ARIS/idea-stage/IDEA_REPORT.md` — 完整 idea 列表（Idea 1-10）
+- `idea-stage/docs/research_contract.md` — Selected Idea + Core Claims + Method Summary + Experiment Design
+- `idea-stage/NOVELTY_CHECK.md` — Phase C cross-model novelty verdict
+- `idea-stage/IDEA_REPORT.md` — 完整 idea 列表（Idea 1-10）
 
 ## 具体问题（请逐条回答）
 

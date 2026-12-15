@@ -29,6 +29,11 @@ paper/main.fdb_latexmk
 paper/main.fls
 paper/main.log
 paper/main.out
+# 编译产物；正式提交件在 期末提交/ 目录
+paper/main.pdf
+
+# ---- 语料原图（可由 assets/corpus/manifest.csv 的 thumb_url + raw_sha256 重新下载校验）----
+assets/corpus/raw/
 
 # ---- WorkBuddy 内部数据（不上传）----
 .workbuddy/

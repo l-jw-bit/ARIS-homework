@@ -35,7 +35,13 @@ cd paper && latexmk -pdf main.tex     # 需 TeX Live + CVPR 2026 author-kit 的 
 python3 scripts/phase1_measure.py     # 需先下载 VQGAN 权重到 assets/
 ```
 
-未纳入版本库的内容（见 `.gitignore`）：VQGAN 预训练权重 `assets/vqgan_imagenet_f16_1024.ckpt`（914 MB，超 GitHub 单文件限制）、`vendor/taming-transformers`（第三方仓库）。
+未纳入版本库的内容（见 `.gitignore`）：VQGAN 预训练权重 `assets/vqgan_imagenet_f16_1024.ckpt`（914 MB，超 GitHub 单文件限制）、`vendor/taming-transformers`（第三方仓库）、`assets/corpus/raw/`（36 张原始下载图，约 10 MB）。
+
+`assets/corpus/raw/` 未上传的原因：分析脚本只读取 `crops/` 下的 256 px 裁剪图（见 `scripts/phase1_measure.py`），原图仅作溯源保留。每张原图的下载地址与校验值记录在 `assets/corpus/manifest.csv` 的 `thumb_url` 与 `raw_sha256` 字段，可按该表重新下载并校验：
+
+```bash
+python3 scripts/collect_corpus.py     # 重新抓取语料并生成 crops/ 与 manifest
+```
 
 ## 关键结果
 
