@@ -11,7 +11,8 @@ CVPR 2026 格式论文（LaTeX），诊断型负结果：两个固定的 CLIP �
 | 文件 | 说明 |
 |---|---|
 | `The_Oracle_Comes_First_CVPR2026_review.pdf` | 论文 PDF（CVPR 2026 review 匿名版，7 页：正文 5 页 + 参考文献 + 附录，含全部实验结果） |
-| `human_validation.csv` | 36 张 crop 的逐样本账本（噪声标记、人类多标签集合、EN/ZH CLIP top-1、一致性标记），附录 B 引用的单一数据源 |
+
+附录 B 引用的逐样本账本 `human_validation.csv`（36 张 crop：噪声标记、人类多标签集合、EN/ZH CLIP top-1、一致性标记）位于 `results/phase1/human_validation.csv`，由 `scripts/human_validation.py` 生成。
 
 ## 目录结构
 
