@@ -22,7 +22,7 @@ We report the interval explicitly because the observed rates do not, by themselv
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig1_gate_and_recall.pdf}
-  \caption{Overall CLIP top-1 vs.\ human-label agreement (valid crops, $n{=}27$) against the pre-registered 50\% gate, with 95\% Wilson intervals, and per-class recall (CLIP top-1 equals the human class). Both configurations fall below the gate. Per-class recall is 0\% for \emph{geometric} and \emph{cloud}: neither model ever predicts these classes, while \emph{meander} is the only class recalled at 100\% by both models.}
+  \caption{Overall CLIP top-1 vs.\ human-label agreement (valid crops, $n{=}27$) against the pre-registered 50\% gate, with 95\% Wilson intervals, and per-class recall (CLIP top-1 equals the human class). Both configurations fall below the gate. Per-class recall is 0\% for \emph{geometric} and \emph{cloud}: on the 27 valid crops neither model predicts these classes, while \emph{meander} is the only class recalled at 100\% by both models.}
   \label{fig:gate}
 \end{figure}
 
@@ -76,11 +76,11 @@ The two models concentrate on \emph{different} dominant classes (English $\to$ \
     winding & 5 & 60\%  & 20\%  & winding & dragon \\
     dragon  & 6 & 33\%  & 100\% & winding & dragon \\
     floral  & 11 & 18\%  & 27\%  & winding & dragon \\
-    cloud   & 3 & 0\%   & 0\%   & --- & dragon \\
-    geometric & 7 & 0\%  & 0\%   & --- & meander \\
+    cloud   & 3 & 0\%   & 0\%   & winding/dragon/meander (1 each) & dragon \\
+    geometric & 7 & 0\%  & 0\%   & winding (4/7) & meander \\
     \bottomrule
   \end{tabular}
-  \caption{Per-class recall of CLIP top-1 against human labels on 27 valid crops. Recall is the fraction of human-labeled crops of that class for which CLIP top-1 predicts the class exactly. ``---'' marks a class CLIP never predicts; its recall is exactly 0.}
+  \caption{Per-class recall of CLIP top-1 against human labels on 27 valid crops. Recall is the fraction of human-labeled crops of that class for which CLIP top-1 predicts the class exactly. Top-1 mode is the class CLIP most often predicts among the crops a human labeled with that concept---not whether the prediction is correct---so a class with 0\% recall still has a well-defined mode; counts in parentheses give the mode frequency, and a slash-separated list marks a tie.}
   \label{tab:recall}
 \end{table*}
 
