@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36 张纹样 crop 标注</title>
+<style>
+  body{font-family:-apple-system,"PingFang SC",sans-serif;margin:0;background:#f5f5f7;color:#1d1d1f}
+  header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e5ea;padding:12px 20px;z-index:10}
+  header h1{font-size:18px;margin:0 0 4px}
+  header .meta{font-size:13px;color:#6e6e73}
+  header input.name{margin:6px 0 0;padding:6px 10px;border:1px solid #d2d2d7;border-radius:8px;width:240px}
+  .wrap{padding:16px 20px 80px}
+  .group{margin:18px 0}
+  .group h2{font-size:15px;margin:8px 0;padding-left:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid #e5e5ea;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#eee}
+  .fname{font-size:11px;color:#6e6e73;word-break:break-all;line-height:1.3}
+  .checks{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px}
+  .checks label{display:inline-flex;align-items:center;gap:3px;cursor:pointer}
+  .checks .noise{background:#fff0f0;border-radius:6px;padding:2px 6px}
+  .checks label:not(.noise){background:#f2f2f7;border-radius:6px;padding:2px 6px}
+  .note{border:1px solid #e5e5ea;border-radius:6px;padding:4px 8px;font-size:12px;width:100%;box-sizing:border-box}
+  #bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e5ea;padding:12px 20px;display:flex;gap:12px;align-items:center;z-index:10}
+  #bar .count{font-size:14px}
+  button{padding:10px 18px;border:none;border-radius:10px;font-size:15px;cursor:pointer;background:#007aff;color:#fff}
+  button.sec{background:#f2f2f7;color:#1d1d1f}
+  textarea{width:100%;height:140px;font-family:ui-monospace,monospace;font-size:11px;margin-top:10px}
+  #out{display:none;padding:16px 20px}
+</style></head><body>
+<header>
+  <h1>36 张中文纹样 crop 标注</h1>
+  <div class="meta">按<b>语义身份</b>标注（不是颜色/纹理/对称），可多选；拿不准或非纹样（鱼/河流/桥/扫描文字）→ 勾「噪声图」。</div>
+  <div class="meta">标注者：<input class="name" id="annotator" placeholder="你的名字 / 拼音"></div>
+</header>
+<div class="wrap">
+<div class="group"><h2>云纹（cloud）</h2><div class="grid">
+        <div class="card" data-idx="0" data-path="crops/cloud/KakehashiHT.jpg_256.jpg">
+          <img src="crops/cloud/KakehashiHT.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">KakehashiHT.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="1" data-path="crops/cloud/M_rou_z_br_Epinephelus_radiatus_Ifremer_00764-87558_.jpg_256.jpg">
+          <img src="crops/cloud/M_rou_z_br_Epinephelus_radiatus_Ifremer_00764-87558_.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">M_rou_z_br_Epinephelus_radiatus_Ifremer_00764-87558_.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="2" data-path="crops/cloud/M_rou_z_br_Epinephelus_radiatus_Ifremer_00764-87558_1_.jpg_256.jpg">
+          <img src="crops/cloud/M_rou_z_br_Epinephelus_radiatus_Ifremer_00764-87558_1_.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">M_rou_z_br_Epinephelus_radiatus_Ifremer_00764-87558_1_.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="3" data-path="crops/cloud/三角云纹_孟姬_铜匜.jpg_256.jpg">
+          <img src="crops/cloud/三角云纹_孟姬_铜匜.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">三角云纹_孟姬_铜匜.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="4" data-path="crops/cloud/云雷纹大铜鼓.jpg_256.jpg">
+          <img src="crops/cloud/云雷纹大铜鼓.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">云雷纹大铜鼓.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="5" data-path="crops/cloud/云雷纹青铜角.JPG_256.jpg">
+          <img src="crops/cloud/云雷纹青铜角.JPG_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">云雷纹青铜角.JPG_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div></div></div><div class="group"><h2>回纹（meander）</h2><div class="grid">
+        <div class="card" data-idx="6" data-path="crops/meander/CADAL11103362_第一回中國年鑒.djvu_256.jpg">
+          <img src="crops/meander/CADAL11103362_第一回中國年鑒.djvu_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">CADAL11103362_第一回中國年鑒.djvu_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="7" data-path="crops/meander/CADAL11105744_第一回中國年鑒.djvu_256.jpg">
+          <img src="crops/meander/CADAL11105744_第一回中國年鑒.djvu_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">CADAL11105744_第一回中國年鑒.djvu_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="8" data-path="crops/meander/Meander_Greek_Key.png_256.jpg">
+          <img src="crops/meander/Meander_Greek_Key.png_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">Meander_Greek_Key.png_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="9" data-path="crops/meander/Meander3.png_256.jpg">
+          <img src="crops/meander/Meander3.png_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">Meander3.png_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="10" data-path="crops/meander/Meandering_Mississippi_5182095595_.jpg_256.jpg">
+          <img src="crops/meander/Meandering_Mississippi_5182095595_.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">Meandering_Mississippi_5182095595_.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="11" data-path="crops/meander/Relief_pithos_from_Andros_-_meander_-_AM_M_162_-_01.jpg_256.jpg">
+          <img src="crops/meander/Relief_pithos_from_Andros_-_meander_-_AM_M_162_-_01.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">Relief_pithos_from_Andros_-_meander_-_AM_M_162_-_01.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div></div></div><div class="group"><h2>缠枝纹（winding）</h2><div class="grid">
+        <div class="card" data-idx="12" data-path="crops/winding/五彩缠枝莲纹葫芦瓶_2981.jpg_256.jpg">
+          <img src="crops/winding/五彩缠枝莲纹葫芦瓶_2981.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">五彩缠枝莲纹葫芦瓶_2981.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="13" data-path="crops/winding/元青花缠枝瓜果纹玉壶春瓶_.jpg_256.jpg">
+          <img src="crops/winding/元青花缠枝瓜果纹玉壶春瓶_.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">元青花缠枝瓜果纹玉壶春瓶_.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="14" data-path="crops/winding/团花缠枝纹金钗_齐博.jpg_256.jpg">
+          <img src="crops/winding/团花缠枝纹金钗_齐博.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">团花缠枝纹金钗_齐博.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="15" data-path="crops/winding/景德镇窑青花缠枝花卉纹扁壶.JPG_256.jpg">
+          <img src="crops/winding/景德镇窑青花缠枝花卉纹扁壶.JPG_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">景德镇窑青花缠枝花卉纹扁壶.JPG_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="16" data-path="crops/winding/缠枝牡丹纹铜镜_8869.jpg_256.jpg">
+          <img src="crops/winding/缠枝牡丹纹铜镜_8869.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">缠枝牡丹纹铜镜_8869.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="17" data-path="crops/winding/青花缠枝纹葵口盘00788.jpg_256.jpg">
+          <img src="crops/winding/青花缠枝纹葵口盘00788.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">青花缠枝纹葵口盘00788.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div></div></div><div class="group"><h2>龙纹（dragon）</h2><div class="grid">
+        <div class="card" data-idx="18" data-path="crops/dragon/千秋龙纹镜.jpg_256.jpg">
+          <img src="crops/dragon/千秋龙纹镜.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">千秋龙纹镜.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="19" data-path="crops/dragon/华严寺大雄宝殿殿内龙纹彩绘天花.jpg_256.jpg">
+          <img src="crops/dragon/华严寺大雄宝殿殿内龙纹彩绘天花.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">华严寺大雄宝殿殿内龙纹彩绘天花.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="20" data-path="crops/dragon/南宋龙纹杯盘3.jpg_256.jpg">
+          <img src="crops/dragon/南宋龙纹杯盘3.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">南宋龙纹杯盘3.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="21" data-path="crops/dragon/唐代龙纹玉佩.jpg_256.jpg">
+          <img src="crops/dragon/唐代龙纹玉佩.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">唐代龙纹玉佩.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="22" data-path="crops/dragon/青花团龙纹碗.jpg_256.jpg">
+          <img src="crops/dragon/青花团龙纹碗.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">青花团龙纹碗.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="23" data-path="crops/dragon/青花龙纹方洗.jpg_256.jpg">
+          <img src="crops/dragon/青花龙纹方洗.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">青花龙纹方洗.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div></div></div><div class="group"><h2>花卉纹（floral）</h2><div class="grid">
+        <div class="card" data-idx="24" data-path="crops/floral/内连弧花卉纹镜_6873.jpg_256.jpg">
+          <img src="crops/floral/内连弧花卉纹镜_6873.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">内连弧花卉纹镜_6873.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="25" data-path="crops/floral/剔红花卉纹菊瓣式盒.jpg_256.jpg">
+          <img src="crops/floral/剔红花卉纹菊瓣式盒.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">剔红花卉纹菊瓣式盒.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="26" data-path="crops/floral/南宋花卉纹绫.jpg_256.jpg">
+          <img src="crops/floral/南宋花卉纹绫.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">南宋花卉纹绫.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="27" data-path="crops/floral/开化寺辽代花卉纹铜镜.jpg_256.jpg">
+          <img src="crops/floral/开化寺辽代花卉纹铜镜.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">开化寺辽代花卉纹铜镜.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="28" data-path="crops/floral/白地黑褐彩花卉纹圆枕头8392.jpg_256.jpg">
+          <img src="crops/floral/白地黑褐彩花卉纹圆枕头8392.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">白地黑褐彩花卉纹圆枕头8392.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="29" data-path="crops/floral/粉彩花卉纹玉壶春瓶_2979.jpg_256.jpg">
+          <img src="crops/floral/粉彩花卉纹玉壶春瓶_2979.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">粉彩花卉纹玉壶春瓶_2979.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div></div></div><div class="group"><h2>几何纹（geometric）</h2><div class="grid">
+        <div class="card" data-idx="30" data-path="crops/geometric/云南省博物馆-东汉-昭通征集-几何纹砖.jpg_256.jpg">
+          <img src="crops/geometric/云南省博物馆-东汉-昭通征集-几何纹砖.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">云南省博物馆-东汉-昭通征集-几何纹砖.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="31" data-path="crops/geometric/几何印纹灰陶罐EE.jpg_256.jpg">
+          <img src="crops/geometric/几何印纹灰陶罐EE.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">几何印纹灰陶罐EE.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="32" data-path="crops/geometric/几何纹铜钺.jpg_256.jpg">
+          <img src="crops/geometric/几何纹铜钺.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">几何纹铜钺.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="33" data-path="crops/geometric/几何纹长方铜牌饰06322.jpg_256.jpg">
+          <img src="crops/geometric/几何纹长方铜牌饰06322.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">几何纹长方铜牌饰06322.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="34" data-path="crops/geometric/几何纹雕花骨管02982.jpg_256.jpg">
+          <img src="crops/geometric/几何纹雕花骨管02982.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">几何纹雕花骨管02982.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div>
+        <div class="card" data-idx="35" data-path="crops/geometric/几何纹黄褐陶壶_齐博.jpg_256.jpg">
+          <img src="crops/geometric/几何纹黄褐陶壶_齐博.jpg_256.jpg" loading="lazy" onerror="this.style.opacity=.25">
+          <div class="fname">几何纹黄褐陶壶_齐博.jpg_256.jpg</div>
+          <div class="checks">
+            <label class="noise"><input type="checkbox" class="is_noise"> 噪声图</label>
+            <label><input type="checkbox" class="c c-cloud"> 云纹</label><label><input type="checkbox" class="c c-meander"> 回纹</label><label><input type="checkbox" class="c c-winding"> 缠枝纹</label><label><input type="checkbox" class="c c-dragon"> 龙纹</label><label><input type="checkbox" class="c c-floral"> 花卉纹</label><label><input type="checkbox" class="c c-geometric"> 几何纹</label>
+          </div>
+          <input class="note" placeholder="备注(可空)">
+        </div></div></div>
+</div>
+<div id="bar">
+  <span class="count" id="count">已标 0 / 36</span>
+  <button class="sec" onclick="loadJSON()">载入已存标注</button>
+  <button onclick="exportCSV()">导出结果 CSV</button>
+</div>
+<div id="out"><textarea id="csvout" readonly></textarea></div>
+<script>
+const CONCEPTS = ['cloud', 'meander', 'winding', 'dragon', 'floral', 'geometric'];
+const REFS = {'0': 'cloud', '1': 'cloud', '2': 'cloud', '3': 'cloud', '4': 'cloud', '5': 'cloud', '6': 'meander', '7': 'meander', '8': 'meander', '9': 'meander', '10': 'meander', '11': 'meander', '12': 'winding', '13': 'winding', '14': 'winding', '15': 'winding', '16': 'winding', '17': 'winding', '18': 'dragon', '19': 'dragon', '20': 'dragon', '21': 'dragon', '22': 'dragon', '23': 'dragon', '24': 'floral', '25': 'floral', '26': 'floral', '27': 'floral', '28': 'floral', '29': 'floral', '30': 'geometric', '31': 'geometric', '32': 'geometric', '33': 'geometric', '34': 'geometric', '35': 'geometric'};
+function cards(){return [...document.querySelectorAll('.card')];}
+function updateCount(){
+  let n = cards().filter(cd => cd.querySelector('input[type=checkbox]:checked')).length;
+  document.getElementById('count').textContent = '已标 ' + n + ' / 36';
+}
+document.querySelectorAll('.card').forEach(cd=>{
+  cd.addEventListener('change', e=>{
+    if(e.target.classList.contains('is_noise')){
+      if(e.target.checked) cd.querySelectorAll('.c').forEach(c=>c.checked=false);
+    } else {
+      if(e.target.checked) cd.querySelector('.is_noise').checked=false;
+    }
+    updateCount();
+  });
+});
+function exportCSV(){
+  let ann = document.getElementById('annotator').value.trim() || 'annotator1';
+  let lines = ['idx,crop_path,ref_retrieval_concept(勿据此作答),annotator,is_noise,cloud,meander,winding,dragon,floral,geometric,note'];
+  cards().forEach(cd=>{
+    let idx = cd.dataset.idx, path = cd.dataset.path;
+    let isNoise = cd.querySelector('.is_noise').checked ? '1':'0';
+    let vals = CONCEPTS.map(c=> cd.querySelector('.c-'+c).checked ? '1':'0');
+    let note = cd.querySelector('.note').value.trim().replace(/,/g,'，');
+    lines.push([idx, path, REFS[idx], ann, isNoise, ...vals, note].join(','));
+  });
+  let txt = lines.join('\n');
+  let ta = document.getElementById('csvout'); ta.value = txt;
+  document.getElementById('out').style.display='block';
+  let blob = new Blob([txt],{type:'text/csv;charset=utf-8'});
+  let a = document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download = 'annotation_sheet_' + ann + '.csv'; a.click();
+  alert('已导出。请把下载的 CSV 发给我，或把下方文本框内容复制给我。');
+}
+function loadJSON(){
+  let s = prompt('粘贴之前导出的 CSV 内容：');
+  if(!s) return;
+  let lines = s.trim().split(/\r?\n/).slice(1);
+  let map = {};
+  lines.forEach(l=>{ let p=l.split(','); if(p.length>1) map[p[0]]=p; });
+  cards().forEach(cd=>{
+    let r = map[cd.dataset.idx]; if(!r) return;
+    cd.querySelector('.is_noise').checked = r[4]==='1';
+    CONCEPTS.forEach((c,i)=>{ cd.querySelector('.c-'+c).checked = r[5+i]==='1'; });
+    if(r.length>11) cd.querySelector('.note').value = r[11];
+  });
+  updateCount();
+}
+</script></body></html>

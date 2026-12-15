@@ -1,0 +1,150 @@
+{
+  "seed": 20261212,
+  "n": 36,
+  "map": {
+    "01": {
+      "idx": 13,
+      "crop_path": "crops/winding/元青花缠枝瓜果纹玉壶春瓶_.jpg_256.jpg"
+    },
+    "02": {
+      "idx": 25,
+      "crop_path": "crops/floral/剔红花卉纹菊瓣式盒.jpg_256.jpg"
+    },
+    "03": {
+      "idx": 3,
+      "crop_path": "crops/cloud/三角云纹_孟姬_铜匜.jpg_256.jpg"
+    },
+    "04": {
+      "idx": 23,
+      "crop_path": "crops/dragon/青花龙纹方洗.jpg_256.jpg"
+    },
+    "05": {
+      "idx": 5,
+      "crop_path": "crops/cloud/云雷纹青铜角.JPG_256.jpg"
+    },
+    "06": {
+      "idx": 30,
+      "crop_path": "crops/geometric/云南省博物馆-东汉-昭通征集-几何纹砖.jpg_256.jpg"
+    },
+    "07": {
+      "idx": 31,
+      "crop_path": "crops/geometric/几何印纹灰陶罐EE.jpg_256.jpg"
+    },
+    "08": {
+      "idx": 21,
+      "crop_path": "crops/dragon/唐代龙纹玉佩.jpg_256.jpg"
+    },
+    "09": {
+      "idx": 24,
+      "crop_path": "crops/floral/内连弧花卉纹镜_6873.jpg_256.jpg"
+    },
+    "10": {
+      "idx": 33,
+      "crop_path": "crops/geometric/几何纹长方铜牌饰06322.jpg_256.jpg"
+    },
+    "11": {
+      "idx": 16,
+      "crop_path": "crops/winding/缠枝牡丹纹铜镜_8869.jpg_256.jpg"
+    },
+    "12": {
+      "idx": 32,
+      "crop_path": "crops/geometric/几何纹铜钺.jpg_256.jpg"
+    },
+    "13": {
+      "idx": 8,
+      "crop_path": "crops/meander/Meander_Greek_Key.png_256.jpg"
+    },
+    "14": {
+      "idx": 1,
+      "crop_path": "crops/cloud/M_rou_z_br_Epinephelus_radiatus_Ifremer_00764-87558_.jpg_256.jpg"
+    },
+    "15": {
+      "idx": 26,
+      "crop_path": "crops/floral/南宋花卉纹绫.jpg_256.jpg"
+    },
+    "16": {
+      "idx": 9,
+      "crop_path": "crops/meander/Meander3.png_256.jpg"
+    },
+    "17": {
+      "idx": 12,
+      "crop_path": "crops/winding/五彩缠枝莲纹葫芦瓶_2981.jpg_256.jpg"
+    },
+    "18": {
+      "idx": 28,
+      "crop_path": "crops/floral/白地黑褐彩花卉纹圆枕头8392.jpg_256.jpg"
+    },
+    "19": {
+      "idx": 7,
+      "crop_path": "crops/meander/CADAL11105744_第一回中國年鑒.djvu_256.jpg"
+    },
+    "20": {
+      "idx": 14,
+      "crop_path": "crops/winding/团花缠枝纹金钗_齐博.jpg_256.jpg"
+    },
+    "21": {
+      "idx": 11,
+      "crop_path": "crops/meander/Relief_pithos_from_Andros_-_meander_-_AM_M_162_-_01.jpg_256.jpg"
+    },
+    "22": {
+      "idx": 4,
+      "crop_path": "crops/cloud/云雷纹大铜鼓.jpg_256.jpg"
+    },
+    "23": {
+      "idx": 2,
+      "crop_path": "crops/cloud/M_rou_z_br_Epinephelus_radiatus_Ifremer_00764-87558_1_.jpg_256.jpg"
+    },
+    "24": {
+      "idx": 0,
+      "crop_path": "crops/cloud/KakehashiHT.jpg_256.jpg"
+    },
+    "25": {
+      "idx": 27,
+      "crop_path": "crops/floral/开化寺辽代花卉纹铜镜.jpg_256.jpg"
+    },
+    "26": {
+      "idx": 34,
+      "crop_path": "crops/geometric/几何纹雕花骨管02982.jpg_256.jpg"
+    },
+    "27": {
+      "idx": 35,
+      "crop_path": "crops/geometric/几何纹黄褐陶壶_齐博.jpg_256.jpg"
+    },
+    "28": {
+      "idx": 29,
+      "crop_path": "crops/floral/粉彩花卉纹玉壶春瓶_2979.jpg_256.jpg"
+    },
+    "29": {
+      "idx": 15,
+      "crop_path": "crops/winding/景德镇窑青花缠枝花卉纹扁壶.JPG_256.jpg"
+    },
+    "30": {
+      "idx": 20,
+      "crop_path": "crops/dragon/南宋龙纹杯盘3.jpg_256.jpg"
+    },
+    "31": {
+      "idx": 22,
+      "crop_path": "crops/dragon/青花团龙纹碗.jpg_256.jpg"
+    },
+    "32": {
+      "idx": 10,
+      "crop_path": "crops/meander/Meandering_Mississippi_5182095595_.jpg_256.jpg"
+    },
+    "33": {
+      "idx": 6,
+      "crop_path": "crops/meander/CADAL11103362_第一回中國年鑒.djvu_256.jpg"
+    },
+    "34": {
+      "idx": 18,
+      "crop_path": "crops/dragon/千秋龙纹镜.jpg_256.jpg"
+    },
+    "35": {
+      "idx": 19,
+      "crop_path": "crops/dragon/华严寺大雄宝殿殿内龙纹彩绘天花.jpg_256.jpg"
+    },
+    "36": {
+      "idx": 17,
+      "crop_path": "crops/winding/青花缠枝纹葵口盘00788.jpg_256.jpg"
+    }
+  }
+}

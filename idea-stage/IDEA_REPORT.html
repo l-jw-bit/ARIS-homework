@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idea Discovery Report</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="idea-stage/IDEA_REPORT.md">
+<meta name="aris:source-sha256" content="7f5124025b2268d607cf52d8ab237ccfdd936603d5015a023ae41e0e00dbc9f8">
+<meta name="aris:generated-at" content="2026-12-11 13:43 UTC">
+
+<!-- MathJax 3 -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-light.min.css">
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+body.aris-blog header.hero .eyebrow {
+  font-family: inherit;
+  color: var(--ink-muted);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+  #cite-pop, dialog.lightbox { display: none !important; }
+}
+
+/* --- P0 polish: TOC scrollspy active state ---------------------------- */
+nav.toc a.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* --- P0 polish: Long-code auto-collapse ------------------------------- */
+details.code-card {
+  margin: 14px 0;
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 4px;
+}
+details.code-card > summary {
+  cursor: pointer;
+  padding: 8px 14px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-family: "JetBrains Mono", "SF Mono", monospace;
+  list-style: none;
+  user-select: none;
+}
+details.code-card > summary::-webkit-details-marker { display: none; }
+details.code-card > summary::before { content: none; }
+details.code-card > pre {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-left: none;
+  border-radius: 0;
+}
+@media print {
+  details.code-card { border: 1px solid #ccc; background: white; }
+  details.code-card > summary { display: none !important; }
+  details.code-card > pre { border: 1px solid #ddd; border-radius: 4px; background: white; }
+}
+
+/* --- P0 polish: Paper popover ([[ref]] popups) ------------------------ */
+[data-ref] {
+  color: var(--primary);
+  border-bottom: 1px dotted var(--primary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+[data-ref]:hover { background: rgba(26, 74, 140, 0.08); }
+#cite-pop {
+  position: fixed;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  font-size: 13px;
+  line-height: 1.5;
+  z-index: 1000;
+}
+#cite-pop[hidden] { display: none; }
+#cite-pop .cp-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+  padding-right: 24px;
+}
+#cite-pop .cp-meta {
+  color: var(--ink-muted);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+#cite-pop .cp-key {
+  color: var(--accent);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+#cite-pop .cp-link {
+  display: inline-block;
+  color: var(--primary);
+  font-weight: 500;
+}
+#cite-pop .cp-close {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+/* --- P0 polish: Figure lightbox (native <dialog>) --------------------- */
+dialog.lightbox {
+  border: none;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.92);
+  width: 96vw;
+  height: 96vh;
+  max-width: 96vw;
+  max-height: 96vh;
+}
+dialog.lightbox::backdrop { background: rgba(0, 0, 0, 0.92); }
+dialog.lightbox .lb-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 16px;
+  position: relative;
+}
+dialog.lightbox img {
+  max-width: 90vw;
+  max-height: 84vh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+dialog.lightbox figcaption {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  text-align: center;
+  max-width: 700px;
+}
+dialog.lightbox .lb-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* --- P0 polish: blog/talk mode active-H2 highlight (opt-in) ----------- */
+body.aris-blog h2 { scroll-margin-top: 24px; }
+body.aris-blog h2.aris-active-h2 {
+  background: linear-gradient(to right, rgba(26, 74, 140, 0.06), transparent);
+  border-radius: 4px;
+  padding-left: 12px;
+  margin-left: -12px;
+}
+</style>
+</head>
+<body class="">
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#executive-summary">Executive Summary</a>
+</li>
+<li><a href="#literature-landscape">Literature Landscape</a>
+<ul>
+<li><a href="#三条技术脉络">三条技术脉络</a></li>
+<li><a href="#结构性缺口研究机会">结构性缺口（研究机会）</a></li>
+<li><a href="#关键推论">关键推论</a></li>
+</ul>
+</li>
+<li><a href="#ranked-ideas">Ranked Ideas</a>
+<ul>
+<li><a href="#idea-1-码本语义纯度度量codebook-semantic-purity-推荐诊断型">🏆 Idea 1: 码本语义纯度度量（Codebook Semantic Purity）— 推荐，诊断型</a></li>
+<li><a href="#idea-2-语义锚定码本semantic-anchored-codebook-sac-推荐方法型">🏆 Idea 2: 语义锚定码本（Semantic-Anchored Codebook, SAC）— 推荐，方法型</a></li>
+<li><a href="#idea-3-对齐-保真度权衡alignment-fidelity-tradeoff-诊断型">Idea 3: 对齐-保真度权衡（Alignment-Fidelity Tradeoff）— 诊断型</a></li>
+<li><a href="#idea-4-文本重排码本text-reordered-codebook-可解释性">Idea 4: 文本重排码本（Text-Reordered Codebook）— 可解释性</a></li>
+<li><a href="#idea-5-码本语义编辑codebook-semantic-editing">Idea 5: 码本语义编辑（Codebook Semantic Editing）</a></li>
+<li><a href="#idea-6-小样本语义对齐few-shot-codebook-alignment">Idea 6: 小样本语义对齐（Few-Shot Codebook Alignment）</a></li>
+<li><a href="#idea-7-纹样语义对齐基准pattern-align-benchmark-贡献型">Idea 7: 纹样语义对齐基准（Pattern-Align Benchmark）— 贡献型</a></li>
+<li><a href="#idea-8-对称群约束码本symmetry-group-aware-codebook">Idea 8: 对称群约束码本（Symmetry-Group-Aware Codebook）</a></li>
+<li><a href="#idea-9-组合式纹样码本compositional-pattern-codebook">Idea 9: 组合式纹样码本（Compositional Pattern Codebook）</a></li>
+<li><a href="#idea-10-概念瓶颈离散码本concept-bottleneck-vq">Idea 10: 概念瓶颈离散码本（Concept-Bottleneck VQ）</a></li>
+</ul>
+</li>
+<li><a href="#novelty-verification">Novelty Verification</a>
+</li>
+<li><a href="#external-critical-review">External Critical Review</a>
+</li>
+<li><a href="#eliminated-ideas">Eliminated Ideas</a>
+</li>
+<li><a href="#refined-proposal">Refined Proposal</a>
+</li>
+<li><a href="#next-steps">Next Steps</a>
+</li>
+<li><a href="#evidence-gate">Evidence Gate</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  
+  <h1>Idea Discovery Report</h1>
+  
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>idea-stage/IDEA_REPORT.md</code></span>
+    <span><strong>SHA256:</strong> <code>7f5124025b22</code></span>
+    <span><strong>Rendered:</strong> 2026-12-11 13:43 UTC</span>
+    
+  </div>
+</header>
+
+<h1 id="idea-discovery-report">Idea Discovery Report</h1>
+<p><strong>Direction</strong>: 纹样离散码本的语义对齐 <strong>Date</strong>: 2026-12-11 <strong>Pipeline</strong>: research-lit → idea-creator → novelty-check → research-review → research-refine-pipeline <strong>Run ID</strong>: pattern-codebook-semantic-alignment-20261211</p>
+<div class="callout callout-warn"><div class="callout-title">REVIEW_UNAVAILABLE 降级说明</div><p>本报告的 cross-model reviewer（Codex MCP）通道不可用（<code>codex login status</code> = Not logged in；<code>mcp__codex__codex</code> 工具未加载；<code>reviewer_fallback_provider = null</code>）。因此 <code>novelty-check</code>、<code>research-review</code> 及 <code>idea-creator</code> Phase-4 跨模型评审团<strong>未能执行</strong>，其结论以 executor（deepseek-v4-pro）的初步判断替代并明确标注。最终证据门预期 <code>BLOCKED</code>。</p></div>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<p><strong>方向</strong>：让离散码本（VQ codebook）条目与纹样语义概念（云纹、回纹、缠枝纹、龙纹、花卉纹等）显式对齐，实现可控、可编辑、可解释的纹样生成。</p>
+<p><strong>核心发现</strong>：文献调研确认「语义对齐的纹样离散码本」是一个<strong>几乎空白的交叉点</strong>——离散码本技术（VQ-VAE→VQGAN→TiTok）的演进主线始终是「压缩率/稳定性/质量」，码本语义结构长期被忽略；纹样生成（diffusion 基线）走连续隐空间，缺乏离散可组合的语义单元。</p>
+<p><strong>推荐 idea</strong>（executor 排序，未跨模型验证）：① <strong>码本语义纯度度量</strong>（诊断型，零训练成本，先回答「现有码本到底有多无语义」这一根本问题）；② <strong>语义锚定码本</strong>（CLIP 文本锚对齐，核心方法）；③ <strong>对齐-保真度权衡</strong>（诊断型，校准「对齐是否值得」）。</p>
+<p><strong>推荐下一步</strong>：先跑 Idea 1「码本语义纯度度量」（零训练成本、信息价值最高），确认「现有码本无语义」这一前提，再决定是否投入方法型 idea（Idea 2「语义锚定码本」）。</p>
+<hr />
+<h2 id="literature-landscape">Literature Landscape</h2>
+<blockquote><p>来源：arXiv API（13 篇全部 <code>verified via arxiv</code>）+ WebSearch。gemini-cli 未安装（优雅跳过）；Semantic Scholar 触发 429 限流（跳过）；本地论文库为空（无 <code>papers/</code>、<code>literature/</code>、<code>CLAUDE.md</code>）。</p></blockquote>
+<h3 id="三条技术脉络">三条技术脉络</h3>
+<p>「纹样离散码本的语义对齐」落在三条脉络的交汇处：</p>
+<p><strong>脉络 A —— 离散码本表征（VQ / tokenization）</strong></p>
+<table><thead><tr><th>论文</th><th>年份</th><th>核心贡献</th></tr></thead><tbody><tr><td>VQ-VAE (1711.00937)</td><td>2017</td><td>提出向量量化自编码器，把连续隐变量离散化为码本条目，奠定离散表征基础</td></tr><tr><td>VQ-VAE-2 (1906.00446)</td><td>2019</td><td>层次化多尺度 VQ，大幅提升生成多样性与保真度</td></tr><tr><td>VQGAN (2012.09841)</td><td>2020</td><td>VQ + GAN 感知损失 + Transformer，实现高分辨率图像生成，成为文生图离散化标准</td></tr><tr><td>DALL-E (2102.12092)</td><td>2021</td><td>把文本与图像统一为离散 token，零样本文生图</td></tr><tr><td>MaskGIT (2202.04200)</td><td>2022</td><td>掩码双向生成替代自回归，加速推理</td></tr><tr><td>RQ-VAE (2203.01941)</td><td>2022</td><td>残差量化，用更短码串表达高分辨率</td></tr><tr><td>FSQ (2309.15505)</td><td>2023</td><td>有限标量量化，去训练简化 VQ</td></tr><tr><td>TiTok (2406.07550)</td><td>2024</td><td>一张图压缩到 32 个 token 的极简 tokenizer</td></tr><tr><td>LooC (2601.00222)</td><td>2026</td><td>低维组合式 VQ 码本，显式分解码本维度</td></tr><tr><td>Group-Wise Self-Extensible Codebooks (2510.13331)</td><td>2025</td><td>码本分组优化与自扩展</td></tr></tbody></table>
+<p><strong>脉络 B —— 语义对齐 / 码本可解释性（新兴）</strong></p>
+<ul><li>脉络 A 的演进主线始终是「压缩率、训练稳定性、生成质量」，<strong>码本条目的语义结构长期被忽略</strong>：码本是无序的、无语义的，哪个 code 对应哪个概念不可知。</li><li>语义对齐相关线索（LooC 的组合式低维码本、Group-Wise 的分组优化）刚触碰「码本应有结构」的问题，但都未显式建模「码本条目 ↔ 语义概念」的对齐。</li></ul>
+<p><strong>脉络 C —— 纹样 / 图案生成（领域应用）</strong></p>
+<table><thead><tr><th>论文</th><th>年份</th><th>核心贡献</th></tr></thead><tbody><tr><td>Planar ornament analysis (1710.04623)</td><td>2017</td><td>用 17 种平面对称群自动分析纹样结构，揭示纹样的强结构性与对称约束</td></tr><tr><td>Textile Pattern Generation (2304.00520)</td><td>2023</td><td>用 diffusion 做文本引导的织物图案生成，是纹样生成的直接基线</td></tr><tr><td>TexTile (2403.12961)</td><td>2024</td><td>可微分 tileability 度量，量化纹理无缝拼接质量</td></tr></tbody></table>
+<h3 id="结构性缺口研究机会">结构性缺口（研究机会）</h3>
+<ol><li><strong>离散码本无语义</strong>：无法指定某个 code 生成「云纹」「回纹」等特定语义；码本冗余（多 code 对应同义）、不可编辑、不可解释。</li><li><strong>纹样生成用连续隐空间</strong>：diffusion 基线缺乏离散、可组合、可编辑的语义单元，也难以注入纹样特有的对称性/重复性约束。</li><li><strong>交叉点空白</strong>：「语义对齐的纹样离散码本」——让离散码本条目与纹样语义概念显式对齐——在文献中几乎未被直接探索。这是本方向的立足点。</li></ol>
+<h3 id="关键推论">关键推论</h3>
+<p>纹样具有<strong>强结构化、强语义、可枚举</strong>的特征（对称群约束 + 有限语义类别），是「语义对齐离散码本」最理想的试验场：比通用自然图像更可控、更容易量化对齐质量，同时能产出可直接用于设计/文化遗产数字化/文创生成的成果。</p>
+<hr />
+<h2 id="ranked-ideas">Ranked Ideas</h2>
+<blockquote><p>由 executor 生成与排序（candidate production，非跨模型 verdict）。排序标准：信息价值（正负皆可发表）&gt; 可行性（≤8x RTX 3090）&gt; 新颖性 &gt; 核心机制简洁度。</p></blockquote>
+<h3 id="idea-1-码本语义纯度度量codebook-semantic-purity-推荐诊断型">🏆 Idea 1: 码本语义纯度度量（Codebook Semantic Purity）— 推荐，诊断型</h3>
+<ul><li><strong>Method（我们实际做什么）</strong>：① 取一个现成的纹样 VQ 模型（VQGAN / TiTok，无需训练）；② 对每个 code，采样其激活的图像 patch 集；③ 用 CLIP 计算该 code 的语义一致性（如 patch 集的语义熵、top-1 概念纯度）；④ 聚合所有 code 得到「码本语义纯度」分布，报告有多少 code 是「语义纯净」的、有多少是「语义混杂」的。</li><li><strong>Hypothesis</strong>：现有 VQ 码本的语义纯度很低——大量 code 对应多个无关概念（这正是不可控性的根源），且语义纯度与码本利用率、生成质量存在可量化的关联。</li><li><strong>Minimum experiment</strong>：对 VQGAN/TiTok 码本直接计算，零训练、纯诊断，几天内出分布图。</li><li><strong>Expected outcome</strong>：正=「码本确实无语义」被量化证实（为所有方法型 idea 提供基线+动机）；负=「码本意外地有语义结构」也是一个有价值的反直觉发现。</li><li><strong>Contribution type</strong>：diagnostic（诊断工具 + 度量贡献）</li><li><strong>Risk</strong>：LOW（一定能算出结果，洞见在于分布形状是否反直觉）</li><li><strong>Effort</strong>：days</li><li><strong>Novelty（executor 初判）</strong>：码本利用率/坍缩有研究，但「以 CLIP 语义纯度量化码本条目的概念对齐」未见直接工作——接近本方向的定义性度量。</li><li><strong>Reviewer objection（预判）</strong>：「度量不解决任何问题，只是观察」。回答：诊断型贡献的价值在于它把「码本无语义」从轶事变成可引用的量化事实，且是后续所有方法的必要前提。</li></ul>
+<h3 id="idea-2-语义锚定码本semantic-anchored-codebook-sac-推荐方法型">🏆 Idea 2: 语义锚定码本（Semantic-Anchored Codebook, SAC）— 推荐，方法型</h3>
+<ul><li><strong>Method</strong>：① 训练纹样 VQGAN；② 给码本加一个 CLIP 对比对齐损失，使每个 code 的嵌入与其对应的纹样概念文本（"云纹""回纹"…）对齐；③ 生成时可通过选择 code 控制纹样语义。</li><li><strong>Hypothesis</strong>：语义锚定后，单 code 激活图像的语义一致性上升、码本冗余下降，且可控性（指定 code→指定语义）显著优于普通 VQGAN。</li><li><strong>Minimum experiment</strong>：小纹样数据集上，VQGAN + CLIP 对齐损失 vs 普通 VQGAN，比较语义纯度（用 Idea 1 的度量）与重构质量。</li><li><strong>Expected outcome</strong>：正=对齐损失以极小的保真度代价换来可量化、可控的语义结构；负=对齐与重构冲突（自然的 informative negative，接 Idea 9）。</li><li><strong>Contribution type</strong>：new method</li><li><strong>Risk</strong>：MEDIUM（对齐损失可能与重构损失冲突）</li><li><strong>Effort</strong>：weeks</li><li><strong>Novelty（executor 初判）</strong>：CLIP 对齐广泛用于生成，但「在码本条目级别做概念锚定」而非隐空间/全局，是交叉点空白。</li><li><strong>Reviewer objection（预判）</strong>：「CLIP 对齐是老把戏」。回答：新颖点不在 CLIP，而在「离散码本条目作为对齐单元」——这是连续隐空间对齐无法直接迁移的。</li></ul>
+<h3 id="idea-3-对齐-保真度权衡alignment-fidelity-tradeoff-诊断型">Idea 3: 对齐-保真度权衡（Alignment-Fidelity Tradeoff）— 诊断型</h3>
+<ul><li><strong>Method</strong>：扫描语义对齐损失（或对齐强度）的权重，画「码本语义纯度 vs 生成保真度（FID/重构））」曲线，定位帕累托前沿。</li><li><strong>Hypothesis</strong>：对齐与保真度存在可测量的权衡，前沿形状揭示「完全对齐是否可行、代价多大」。</li><li><strong>Minimum experiment</strong>：与 Idea 2 同一次训练，仅多扫几个权重档位。</li><li><strong>Expected outcome</strong>：前沿陡峭=对齐代价大（需换思路）；前沿平缓=对齐几乎免费（强烈支持 Idea 2）。</li><li><strong>Contribution type</strong>：diagnostic</li><li><strong>Risk</strong>：LOW</li><li><strong>Effort</strong>：days-weeks</li><li><strong>Novelty（executor 初判）</strong>：通用 VQ 的「码本利用率-质量」权衡有研究，但「语义对齐度-保真度」这个特定轴在纹样域未见系统测量。</li></ul>
+<h3 id="idea-4-文本重排码本text-reordered-codebook-可解释性">Idea 4: 文本重排码本（Text-Reordered Codebook）— 可解释性</h3>
+<ul><li><strong>Method</strong>：用文本查询对现成码本重排，使码本索引按语义有序（"云纹→回纹→…"），让索引本身可读、可导航。</li><li><strong>Hypothesis</strong>：语义有序的码本能揭示语义覆盖度（哪些概念缺失/过表达），且重排本身可作为「对齐度」的廉价代理。</li><li><strong>Minimum experiment</strong>：CLIP 查询重排 + 人工评估有序性，零训练。</li><li><strong>Contribution type</strong>：empirical finding / tool</li><li><strong>Risk</strong>：LOW-MEDIUM</li><li><strong>Effort</strong>：days-weeks</li></ul>
+<h3 id="idea-5-码本语义编辑codebook-semantic-editing">Idea 5: 码本语义编辑（Codebook Semantic Editing）</h3>
+<ul><li><strong>Method</strong>：在码本上学习语义编辑方向（如"云纹→回纹"的 code 位移向量），通过编辑 code 序列实现纹样属性编辑。</li><li><strong>Hypothesis</strong>：离散码本上的语义方向编辑比连续隐空间编辑更稳定、更可控（离散决策边界 vs 连续漂移）。</li><li><strong>Minimum experiment</strong>：训练后找语义方向，验证编辑一个 code 只改变目标属性、不破坏其它属性。</li><li><strong>Contribution type</strong>：new method</li><li><strong>Risk</strong>：MEDIUM</li><li><strong>Effort</strong>：weeks</li></ul>
+<h3 id="idea-6-小样本语义对齐few-shot-codebook-alignment">Idea 6: 小样本语义对齐（Few-Shot Codebook Alignment）</h3>
+<ul><li><strong>Method</strong>：预训练码本 + 每概念仅几张标注样本，训练轻量对齐头，把码本对齐到新概念，无需重训练。</li><li><strong>Hypothesis</strong>：码本的语义对齐可通过轻量适配实现（对齐是"读出"问题而非"重学"问题）。</li><li><strong>Minimum experiment</strong>：预训练码本 + 少量新概念样本，测新概念可控性。</li><li><strong>Contribution type</strong>：empirical finding / method</li><li><strong>Risk</strong>：MEDIUM</li><li><strong>Effort</strong>：weeks</li></ul>
+<h3 id="idea-7-纹样语义对齐基准pattern-align-benchmark-贡献型">Idea 7: 纹样语义对齐基准（Pattern-Align Benchmark）— 贡献型</h3>
+<ul><li><strong>Method</strong>：构建带语义标注的纹样数据集 + 对齐度量协议 + 可控生成评测，作为领域公共基准。</li><li><strong>Hypothesis</strong>：领域缺基准，基准能催化后续研究（且是独立可引用的贡献）。</li><li><strong>Minimum experiment</strong>：整理/标注现有纹样数据，发布基准 + 基线。</li><li><strong>Contribution type</strong>：resource / benchmark</li><li><strong>Risk</strong>：LOW-MEDIUM</li><li><strong>Effort</strong>：months</li></ul>
+<h3 id="idea-8-对称群约束码本symmetry-group-aware-codebook">Idea 8: 对称群约束码本（Symmetry-Group-Aware Codebook）</h3>
+<ul><li><strong>Method</strong>：把 17 种平面群对称性作为码本学习的归纳偏置（对称等变正则），让每个 code 对应「对称原语」。</li><li><strong>Hypothesis</strong>：对称约束让码本条目对应更结构化的纹样原语，减少对称等价图案上的码本冗余。</li><li><strong>Minimum experiment</strong>：VQGAN 加对称等变正则，比较码本利用率与生成对称性保持度。</li><li><strong>Contribution type</strong>：new method</li><li><strong>Risk</strong>：HIGH（对称等变约束实现复杂）</li><li><strong>Effort</strong>：months</li></ul>
+<h3 id="idea-9-组合式纹样码本compositional-pattern-codebook">Idea 9: 组合式纹样码本（Compositional Pattern Codebook）</h3>
+<ul><li><strong>Method</strong>：把纹样分解为「基础原语 × 对称操作 × 空间排列」三因子，码本分别编码，生成时组合。</li><li><strong>Hypothesis</strong>：因子分解让码本具备组合泛化（新纹样=已知因子的新组合），每个因子维度语义清晰。</li><li><strong>Minimum experiment</strong>：用可控因子的合成纹样数据集，验证码本能恢复真实因子。</li><li><strong>Contribution type</strong>：new method / theoretical</li><li><strong>Risk</strong>：HIGH</li><li><strong>Effort</strong>：months</li></ul>
+<h3 id="idea-10-概念瓶颈离散码本concept-bottleneck-vq">Idea 10: 概念瓶颈离散码本（Concept-Bottleneck VQ）</h3>
+<ul><li><strong>Method</strong>：在 VQ 码本与解码器之间插入可解释的概念瓶颈层（纹样属性：类型/方向/密度），强制码本通过概念中间层表达。</li><li><strong>Hypothesis</strong>：概念瓶颈让码本可解释、可编辑，代价是少量生成质量损失。</li><li><strong>Minimum experiment</strong>：小规模 VQ + 概念层，验证瓶颈是否带来可解释性与可编辑性。</li><li><strong>Contribution type</strong>：new method</li><li><strong>Risk</strong>：MEDIUM（概念瓶颈方法有较多相关工作，新颖性需靠纹样域特殊性）</li><li><strong>Effort</strong>：months</li></ul>
+<hr />
+<h2 id="novelty-verification">Novelty Verification</h2>
+<div class="callout callout-bad"><div class="callout-title">REVIEW_UNAVAILABLE</div><p>本阶段需 cross-model reviewer 做多源查新 + 交叉验证（<code>/novelty-check</code>），当前 reviewer 通道不可用，未执行。</p>
+<p><strong>executor 初步新颖性判断（非 verdict，仅供定位）</strong>：</p>
+<ul><li>所有 idea 都落在「离散码本 × 语义对齐 × 纹样」这个文献调研确认的交叉点空白上。</li><li>最可能的「已有工作」风险点：概念瓶颈（Idea 10）与 CLIP 对齐（Idea 2）在<strong>通用图像</strong>域有大量相关方法，但在<strong>纹样离散码本</strong>这个特定组合上未见直接工作。</li><li>建议恢复 reviewer 后优先对 Idea 1/2/3 跑 <code>/novelty-check</code>，重点检索：<code>semantic codebook text-to-image</code>、<code>concept-aligned discrete representation</code>、<code>interpretable vector quantization</code>。</li></ul></div>
+<hr />
+<h2 id="external-critical-review">External Critical Review</h2>
+<div class="callout callout-bad"><div class="callout-title">REVIEW_UNAVAILABLE</div><p>本阶段需 cross-model senior reviewer（NeurIPS/ICML 级）做外部批判（<code>/research-review</code>），当前 reviewer 通道不可用，未执行。</p>
+<p><strong>executor 预判的最强反驳（非 verdict）</strong>：</p>
+<ol><li>「度量（Idea 1）不解决问题，只是观察」——但它是后续方法的前提，且独立可引用。</li><li>「CLIP 对齐（Idea 2）是老把戏」——新颖点在「离散码本条目作为对齐单元」，非 CLIP 本身。</li><li>「纹样域太小众，没有顶会市场」——纹样可作为「强结构化离散表征」的测试床，结论可推广到更广的「语义对齐离散码本」。</li></ol>
+<p>建议恢复 reviewer 后对推荐 idea 跑 <code>/research-review</code>，聚焦：核心假设是否成立、最小可行实验是否能给出决定性信号。</p></div>
+<hr />
+<h2 id="eliminated-ideas">Eliminated Ideas</h2>
+<table><thead><tr><th>Idea</th><th>原因</th></tr></thead><tbody><tr><td>（暂无）</td><td>本轮 10 个候选均通过客观可行性 gate（算力 ≤8x RTX 3090、数据可用），无预算性淘汰。</td></tr></tbody></table>
+<hr />
+<h2 id="refined-proposal">Refined Proposal</h2>
+<div class="callout callout-bad"><div class="callout-title">未执行</div><p><code>/research-refine-pipeline</code> 内含 GPT-6-Astra 方法精化 review，依赖 reviewer 通道。恢复 reviewer 后再跑，产出 <code>refine-logs/FINAL_PROPOSAL.md</code> 与 <code>refine-logs/EXPERIMENT_PLAN.md</code>。</p></div>
+<hr />
+<h2 id="next-steps">Next Steps</h2>
+<ul><li>[ ] <strong>恢复 reviewer 通道</strong>（三选一）：<code>codex login</code>（+ 重启会话）／ <code>aris setup</code> 配置 HTTP fallback（用现有 GLM_API_KEY）／ 加 <code>— reviewer: manual</code>。</li><li>[ ] 恢复后：对 Idea 1/2/3 跑 <code>/novelty-check</code>（深度查新）。</li><li>[ ] 对存活 idea 跑 <code>/research-review</code>（外部批判）。</li><li>[ ] <code>/research-refine-pipeline</code> 产出方法精化 + 实验规划。</li><li>[ ] <code>/run-experiment</code> 部署 pilot（本机为 macOS 无 GPU，pilot 需远程 GPU）。</li><li>[ ] 或直接 <code>/research-pipeline</code> 走完整端到端流程（含 reviewer）。</li></ul>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:START --&gt;</p>
+<h2 id="evidence-gate">Evidence Gate</h2>
+<p><strong>Status:</strong> BLOCKED</p>
+<p>The workflow is not complete. Required stage evidence is missing:</p>
+<ul><li>BLOCKED: novelty-check evidence missing (status=skipped)</li><li>BLOCKED: research-review evidence missing (status=skipped)</li><li>BLOCKED: research-refine-pipeline evidence missing (status=skipped)</li></ul>
+<p>&lt;!-- ARIS_IDEA_DISCOVERY_EVIDENCE_GATE:END --&gt;</p>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>idea-stage/IDEA_REPORT.md</code> ·
+  SHA256 <code>7f5124025b22</code> ·
+  generated at 2026-12-11 13:43 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+
+<!-- P0 polish: paper popover host (populated by IIFE below) -->
+<div id="cite-pop" hidden role="dialog" aria-labelledby="cite-pop-title">
+  <button class="cp-close" type="button" aria-label="Close">×</button>
+  <div class="cp-content"></div>
+</div>
+
+<!-- P0 polish: figure lightbox (native <dialog>, graceful fallback) -->
+<dialog class="lightbox" id="figure-lightbox" aria-label="Figure detail">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <figcaption></figcaption>
+  </div>
+</dialog>
+
+<!-- P0 polish: paper registry sidecar, embedded by render_html.py (--papers) -->
+<script>window.PAPER_REGISTRY = {};</script>
+
+<!-- P0 polish: interactive enhancements (TOC scrollspy, code-card auto-collapse,
+     paper popovers, figure lightbox, print-restore for <details>, blog-mode H2). -->
+<script>
+(function () {
+  "use strict";
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+    });
+  }
+
+  // --- Feature 5: Print degradation fix ---------------------------------
+  // Force every <details> open during print, restore the pre-print state after.
+  var _stashOpen = [];
+  var _printing = false;
+  window.addEventListener("beforeprint", function () {
+    if (_printing) return;  // guard against multi-fire (Chrome print preview)
+    _printing = true;
+    _stashOpen = [];
+    document.querySelectorAll("details:not([open])").forEach(function (d) {
+      _stashOpen.push(d);
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    _stashOpen.forEach(function (d) { if (d.isConnected) d.open = false; });
+    _stashOpen = [];
+    _printing = false;
+  });
+
+  // --- Feature 3: TOC scrollspy -----------------------------------------
+  var tocLinks = [].slice.call(document.querySelectorAll("nav.toc a"));
+  var headings = tocLinks.map(function (a) {
+    var id = a.getAttribute("href").replace(/^#/, "");
+    return document.getElementById(id);
+  }).filter(Boolean);
+  if (headings.length && typeof IntersectionObserver !== "undefined") {
+    var linkById = new Map();
+    headings.forEach(function (h, i) { linkById.set(h.id, tocLinks[i]); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        tocLinks.forEach(function (l) { l.classList.remove("active"); });
+        var lk = linkById.get(en.target.id);
+        if (lk) lk.classList.add("active");
+      });
+    }, { rootMargin: "-15% 0px -75% 0px" });
+    headings.forEach(function (h) { io.observe(h); });
+  }
+
+  // --- Feature 1: Long-code auto-collapse -------------------------------
+  var COLLAPSE_THRESHOLD = 30;
+
+  function wrapCodeCard(pre, openByDefault) {
+    if (!pre || pre.closest("details.code-card")) return;
+    var code = pre.querySelector("code");
+    if (!code) return;
+    var lines = code.textContent.replace(/\n+$/, "").split("\n").length;
+    var det = document.createElement("details");
+    det.className = "code-card";
+    det.open = openByDefault;
+    var sum = document.createElement("summary");
+    function updateSummary() {
+      sum.textContent = (det.open ? "▾ Collapse code · " : "▸ Expand code · ") + lines + " lines";
+    }
+    updateSummary();
+    det.addEventListener("toggle", updateSummary);
+    pre.parentNode.insertBefore(det, pre);
+    det.appendChild(sum);
+    det.appendChild(pre);
+  }
+
+  // Honor explicit per-block flags first.
+  document.querySelectorAll("pre[data-collapse]").forEach(function (pre) {
+    var flag = pre.getAttribute("data-collapse");
+    if (flag === "collapsed") wrapCodeCard(pre, false);
+    // "open" → leave fully expanded, do not wrap.
+  });
+  // Then auto-wrap long unflagged blocks.
+  document.querySelectorAll("pre > code").forEach(function (code) {
+    var pre = code.closest("pre");
+    if (!pre || pre.closest("details") || pre.hasAttribute("data-collapse")) return;
+    var lines = code.textContent.replace(/\n+$/, "").split("\n").length;
+    if (lines >= COLLAPSE_THRESHOLD) wrapCodeCard(pre, false);
+  });
+
+  // --- Feature 10: Figure lightbox --------------------------------------
+  var lightbox = document.getElementById("figure-lightbox");
+  if (lightbox) {
+    var lbImg = lightbox.querySelector("img");
+    var lbCap = lightbox.querySelector("figcaption");
+    var lbClose = lightbox.querySelector(".lb-close");
+    function openLightbox(srcImg) {
+      lbImg.src = srcImg.src;
+      lbImg.alt = srcImg.alt || "";
+      var cap = srcImg.closest("figure") ? srcImg.closest("figure").querySelector("figcaption") : null;
+      lbCap.textContent = cap ? cap.textContent : "";
+      lbCap.hidden = !cap;
+      if (typeof lightbox.showModal === "function") lightbox.showModal();
+      else lightbox.hidden = false;
+    }
+    function closeLightbox() {
+      if (typeof lightbox.close === "function") lightbox.close();
+      else lightbox.hidden = true;
+    }
+    document.querySelectorAll("main figure img, main > p > img").forEach(function (img) {
+      if (img.closest("dialog")) return;
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", function () { openLightbox(img); });
+    });
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) {
+      // Backdrop click closes; clicks inside .lb-inner do not bubble here.
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  // --- Feature 2: Paper popover -----------------------------------------
+  var PAPERS = window.PAPER_REGISTRY || {};
+  var pop = document.getElementById("cite-pop");
+  var popContent = pop ? pop.querySelector(".cp-content") : null;
+  var popClose = pop ? pop.querySelector(".cp-close") : null;
+  var popTrigger = null;
+
+  function showPopover(el) {
+    var key = el.dataset.ref;
+    var info = PAPERS[key];
+    if (!info || !pop || !popContent) return;
+    popContent.innerHTML =
+      '<div class="cp-title" id="cite-pop-title">' + escapeHtml(info.title || key) + '</div>' +
+      (info.authors
+        ? '<div class="cp-meta">' + escapeHtml(info.authors) +
+            (info.date ? ' · ' + escapeHtml(info.date) : '') +
+            (info.inst ? ' · ' + escapeHtml(info.inst) : '') + '</div>'
+        : '') +
+      (info.key ? '<div class="cp-key">' + escapeHtml(info.key) + '</div>' : '') +
+      (info.arxiv
+        ? '<a class="cp-link" href="https://arxiv.org/abs/' + encodeURIComponent(info.arxiv) +
+          '" target="_blank" rel="noopener">arXiv ' + escapeHtml(info.arxiv) + ' ↗</a>'
+        : '');
+    var r = el.getBoundingClientRect();
+    pop.hidden = false;  // unhide first so offsetHeight is measurable
+    var margin = 16;
+    var popWidth = Math.min(360, Math.max(0, window.innerWidth - margin * 2));
+    var popHeight = Math.min(pop.offsetHeight || 200, Math.max(0, window.innerHeight - margin * 2));
+    pop.style.left = Math.max(margin, Math.min(r.left, window.innerWidth - popWidth - margin)) + "px";
+    pop.style.top = Math.max(margin, Math.min(r.bottom + 8, window.innerHeight - popHeight - margin)) + "px";
+    popTrigger = el;
+    if (popClose) popClose.focus();
+  }
+  function hidePopover() {
+    if (pop) pop.hidden = true;
+    if (popTrigger) popTrigger.focus();
+    popTrigger = null;
+  }
+  document.querySelectorAll("[data-ref]").forEach(function (el) {
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "button");
+    el.addEventListener("click", function (e) { e.stopPropagation(); showPopover(el); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showPopover(el); }
+    });
+  });
+  if (popClose) popClose.addEventListener("click", hidePopover);
+  document.addEventListener("click", function (e) {
+    if (pop && !pop.hidden && !pop.contains(e.target) && !e.target.matches("[data-ref]")) hidePopover();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && pop && !pop.hidden) hidePopover();
+  });
+
+  // --- Feature 7: Blog-mode active-H2 highlight (opt-in) ----------------
+  if (document.body.classList.contains("aris-blog")) {
+    var h2s = [].slice.call(document.querySelectorAll("main h2"));
+    if (h2s.length && typeof IntersectionObserver !== "undefined") {
+      var io2 = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            h2s.forEach(function (h) { h.classList.remove("aris-active-h2"); });
+            en.target.classList.add("aris-active-h2");
+          }
+        });
+      }, { rootMargin: "-15% 0px -75% 0px" });
+      h2s.forEach(function (h) { io2.observe(h); });
+    }
+  }
+})();
+</script>
+</body>
+</html>

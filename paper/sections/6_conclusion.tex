@@ -1,0 +1,25 @@
+% §6 Conclusion & Limitations
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We report a pre-registered audit of zero-shot CLIP as a labeling oracle for fine-grained Chinese ornament concepts.
+Two fixed configurations---English ViT-B/32 and multilingual XLM-R---fail a 50\% human-agreement gate on 27 valid crops (37.0\% and 48.1\%), and the error structure is specific: both models concentrate on a single dominant class and never predict \emph{geometric} (and, for English, \emph{cloud}), while \emph{meander} is the only class recalled at 100\% by both models.
+The consequence is a block on interpreting the CLIP-derived purity as a property of the codes. A human-grounded recomputation that propagates crop-level labels to patches under the gate's ``any hit counts'' convention gives 0.463 above a crop-permutation null; we report this as a crop-label/code-histogram association rather than a validated patch-level semantic reference, and we draw no conclusion from it about whether the codes carry semantics or whether CLIP over- or under-states semantic concentration.
+The deliverable is a reusable three-step diagnostic---measure, support-controlled null, human gate---whose value is that it makes oracle validation a prerequisite and fixes the decision rule before results are seen.
+
+\paragraph{Limitations.}
+The audit is bounded in ways that matter for how far its conclusion reaches.
+(i) It uses one tokenizer (VQGAN f=16, $K{=}1024$), one dataset (36 crops, 6 concepts), and one concept vocabulary; the failure is established for this configuration, not for CLIP in general.
+(ii) Two annotators labeled the crops, but inter-annotator agreement is uneven: Cohen's $\kappa$ is strong on four concepts and on noise detection ($\kappa{=}0.84$) yet collapses on \emph{cloud} ($\kappa{\approx}0$) and is weak on \emph{winding} ($\kappa{=}0.46$), so the concept vocabulary is itself partly underspecified; moreover the two annotators worked under different conditions (one with grouped, filename-visible crops, one blinded), a difference we flag rather than resolve.
+(iii) The two CLIP configurations share an image-encoder lineage, so the English/multilingual comparison does not isolate a language effect.
+(iv) The audit stops at the gate; it does not evaluate editing usefulness or any downstream predictive claim.
+(v) The result depends on the chosen prompts and taxonomy.
+(vi) The human-grounded purity (0.463) is computed by propagating crop-level labels to patches under an ``any hit counts'' convention; human labels were not collected at the patch level, so it is a crop-grounded approximation rather than a patch-level gold purity. (vii) The crop-permutation test for the human statistic does not exclude category-correlated backgrounds, and the patch-permutation (CLIP) and crop-permutation (human) schemes do not supply a shared calibration contrast; independent activation-region annotations with explicit background labels are required before any directional calibration conclusion can be drawn. (viii) The gate evaluates named-concept agreement on whole crops, whereas purity is defined over activation patches, and this audit supplies no assumption, bound, or experiment connecting the two measurement units; whether crop-level agreement tracks patch-level purity error therefore remains an open problem. Until it is resolved, a gate failure supports the registered abstention decision but does not by itself demonstrate that the purity estimate is misleading.
+These limits bound the claim to what the evidence supports: the tested configurations failed the registered acceptance criterion on this sample, and the protocol is the reusable artifact, not a verdict on the codebook's semantics.
+
+\paragraph{Future work.}
+Three directions follow directly.
+First, resolve the two underspecified categories (\emph{cloud} and \emph{winding}) with a more sharply defined vocabulary and a larger corpus, testing whether the observed human-level ambiguity is a vocabulary artifact or intrinsic to the concepts.
+Second, replace the oracle with a stronger, culture-aware vision-language model (or CN-CLIP) and re-register the vocabulary and oracle as a new round rather than a continuation.
+Third, extend the corpus and concept vocabulary to test whether the failure is specific to the six chosen concepts or generalizes across ornament classes.

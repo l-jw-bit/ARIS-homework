@@ -1,0 +1,27 @@
+% §5 Discussion
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why a negative result is useful here.}
+The audit intercepts a failure that would otherwise propagate.
+Had the purity numbers (0.594 / 0.548) been reported without the gate, a reader could not tell whether they describe the codes or the labeler.
+The gate resolves the ambiguity for the decision to interpret: both configurations fail the registered crop-level agreement criterion, so we decline to interpret the CLIP purity numbers as properties of the codes. We additionally report a human-grounded statistic---purity recomputed with crop-level labels propagated to patches---which gives 0.463 above a crop-permutation null; because human labels were not collected at the patch level, we treat this as a crop-label/code-histogram association rather than a validated patch-level semantic reference, and we do not claim a directional calibration result from it.
+The failure that is established is specific: the labeler never predicts two of the six classes and, by collapsing onto a dominant class, produces purity numbers that do not survive the gate.
+The finding is a negative diagnostic result about a specific instrument, not a claim about whether the codes carry semantics: two fixed CLIP configurations failed the registered acceptance criterion for this measurement, which is precisely the information a practitioner needs before choosing to rely on them.
+
+\paragraph{Protocol reusability.}
+The three steps---measure, support-controlled null, human gate---transfer to any domain-specific application of a CLIP-derived labeler.
+The registration is the load-bearing part: the decision rule and the stop condition are fixed before results are seen, so the gate cannot be tuned post hoc to admit a labeler the researcher already wants to use.
+We expect the protocol to be most valuable in exactly the domains where CLIP is least validated---fine-grained, culturally specific, or low-resource concept vocabularies.
+
+\paragraph{Failure-mode hypotheses.}
+Two mechanisms plausibly explain the observed concentration, and both are consistent with the data without being established by it.
+First, fine-grained ornament concepts are thinly represented in CLIP's pretraining distribution, so the model falls back to the nearest visually-similar high-coverage class (\emph{winding} for the English model, \emph{dragon} for the multilingual model).
+Second, the English concept names carry cross-lingual homonymy risk---\emph{meander} also denotes a river bend, and \emph{cloud} also denotes a fish---which the retrieval stage surfaced as concrete noise (a river image, a fish specimen).
+We report these as hypotheses for future work, not as conclusions of this audit.
+
+\paragraph{A precision boundary.}
+The gate's 50\% threshold is an operational minimum, and its failure is a sufficient condition to stop, not a measure of how far below adequacy the labeler sits.
+Conversely, passing the gate would not have certified the labeler as adequate for fine-grained purity estimation.
+Both directions belong in the protocol's stated scope, and a stronger, uncertainty-aware gate is a natural future revision.

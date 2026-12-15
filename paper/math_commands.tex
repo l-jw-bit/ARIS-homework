@@ -1,0 +1,17 @@
+% math_commands.tex — Shared notation
+% Common shortcuts
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+% Paper-specific notation: codebook semantic-purity diagnostic
+\newcommand{\code}{\mathbf{z}}          % a discrete code index
+\newcommand{\concept}{\mathbf{c}}        % a concept
+\newcommand{\pk}{\hat{p}}                % estimated conditional probability
+\newcommand{\Pk}{P_k}                    % top-1 purity of code k
+\newcommand{\Hk}{H_k}                    % conditional entropy of code k
+\newcommand{\nk}{n_k}                    % support (activation count) of code k
+\newcommand{\nkc}{n_{kc}}                % joint count of code k and concept c
+\newcommand{\cset}{\mathcal{C}}          % concept vocabulary

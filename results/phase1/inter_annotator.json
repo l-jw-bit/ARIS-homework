@@ -1,0 +1,219 @@
+{
+  "n": 36,
+  "annotators": [
+    "liu",
+    "wang"
+  ],
+  "kappa": {
+    "noise": 0.8399999999999999,
+    "noise_confusion": {
+      "both_noise": 7,
+      "liu_only": 2,
+      "wang_only": 0,
+      "both_clean": 27
+    },
+    "per_class": {
+      "cloud": {
+        "liu_pos": 3,
+        "wang_pos": 2,
+        "both_pos": 0,
+        "kappa": -0.07142857142857088
+      },
+      "meander": {
+        "liu_pos": 3,
+        "wang_pos": 4,
+        "both_pos": 3,
+        "kappa": 0.8421052631578947
+      },
+      "winding": {
+        "liu_pos": 5,
+        "wang_pos": 6,
+        "both_pos": 3,
+        "kappa": 0.46428571428571436
+      },
+      "dragon": {
+        "liu_pos": 6,
+        "wang_pos": 5,
+        "both_pos": 5,
+        "kappa": 0.8928571428571428
+      },
+      "floral": {
+        "liu_pos": 11,
+        "wang_pos": 13,
+        "both_pos": 11,
+        "kappa": 0.8754325259515571
+      },
+      "geometric": {
+        "liu_pos": 7,
+        "wang_pos": 9,
+        "both_pos": 7,
+        "kappa": 0.8399999999999999
+      }
+    },
+    "macro_kappa_6class": 0.640542012470623
+  },
+  "agreement": {
+    "exact_match_rate": 0.6388888888888888,
+    "mean_jaccard": 0.7638888888888888
+  },
+  "noise_sets": {
+    "liu_noise": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      10,
+      14
+    ],
+    "wang_noise": [
+      0,
+      1,
+      2,
+      6,
+      7,
+      10,
+      14
+    ],
+    "both_noise": [
+      0,
+      1,
+      2,
+      6,
+      7,
+      10,
+      14
+    ],
+    "liu_only_noise": [
+      3,
+      4
+    ],
+    "wang_only_noise": []
+  },
+  "gates": {
+    "A_liu_clip_en": {
+      "hit": 10,
+      "n": 27,
+      "rate": 0.37037037037037035,
+      "wilson": [
+        0.21532287067936856,
+        0.5577109537655369
+      ]
+    },
+    "A_liu_clip_zh": {
+      "hit": 13,
+      "n": 27,
+      "rate": 0.48148148148148145,
+      "wilson": [
+        0.3074295064970908,
+        0.6601467541378958
+      ]
+    },
+    "B_wang_clip_en": {
+      "hit": 10,
+      "n": 29,
+      "rate": 0.3448275862068966,
+      "wilson": [
+        0.19940508749190483,
+        0.5265522349284402
+      ]
+    },
+    "B_wang_clip_zh": {
+      "hit": 12,
+      "n": 29,
+      "rate": 0.41379310344827586,
+      "wilson": [
+        0.2551293527964552,
+        0.5926247152148476
+      ]
+    },
+    "C_majority_union_clip_en": {
+      "hit": 12,
+      "n": 27,
+      "rate": 0.4444444444444444,
+      "wilson": [
+        0.2758559767007283,
+        0.6268728052042312
+      ]
+    },
+    "C_majority_union_clip_zh": {
+      "hit": 13,
+      "n": 27,
+      "rate": 0.48148148148148145,
+      "wilson": [
+        0.3074295064970908,
+        0.6601467541378958
+      ]
+    },
+    "D_majority_inter_clip_en": {
+      "hit": 8,
+      "n": 29,
+      "rate": 0.27586206896551724,
+      "wilson": [
+        0.1469858133850274,
+        0.4571747634443597
+      ]
+    },
+    "D_majority_inter_clip_zh": {
+      "hit": 12,
+      "n": 29,
+      "rate": 0.41379310344827586,
+      "wilson": [
+        0.2551293527964552,
+        0.5926247152148476
+      ]
+    }
+  },
+  "sensitivity": {
+    "A_liu_clip_en": {
+      "hit": 10,
+      "n": 27,
+      "need_for_50pct": 14,
+      "flips_to_pass": 4
+    },
+    "A_liu_clip_zh": {
+      "hit": 13,
+      "n": 27,
+      "need_for_50pct": 14,
+      "flips_to_pass": 1
+    },
+    "B_wang_clip_en": {
+      "hit": 10,
+      "n": 29,
+      "need_for_50pct": 15,
+      "flips_to_pass": 5
+    },
+    "B_wang_clip_zh": {
+      "hit": 12,
+      "n": 29,
+      "need_for_50pct": 15,
+      "flips_to_pass": 3
+    },
+    "C_majority_union_clip_en": {
+      "hit": 12,
+      "n": 27,
+      "need_for_50pct": 14,
+      "flips_to_pass": 2
+    },
+    "C_majority_union_clip_zh": {
+      "hit": 13,
+      "n": 27,
+      "need_for_50pct": 14,
+      "flips_to_pass": 1
+    },
+    "D_majority_inter_clip_en": {
+      "hit": 8,
+      "n": 29,
+      "need_for_50pct": 15,
+      "flips_to_pass": 7
+    },
+    "D_majority_inter_clip_zh": {
+      "hit": 12,
+      "n": 29,
+      "need_for_50pct": 15,
+      "flips_to_pass": 3
+    }
+  }
+}

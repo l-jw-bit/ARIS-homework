@@ -1,0 +1,540 @@
+{
+  "n_total": 36,
+  "n_noise": 9,
+  "n_valid": 27,
+  "noise_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    10,
+    14
+  ],
+  "coverage": {
+    "n_covered": 27,
+    "n_valid": 27,
+    "rate": 1.0
+  },
+  "clip_en_agreement": {
+    "hit": 10,
+    "n": 27,
+    "rate": 0.37037037037037035
+  },
+  "clip_zh_agreement": {
+    "hit": 13,
+    "n": 27,
+    "rate": 0.48148148148148145
+  },
+  "clip_en_agreement_all": {
+    "hit": 10,
+    "n": 36,
+    "rate": 0.2777777777777778
+  },
+  "clip_zh_agreement_all": {
+    "hit": 13,
+    "n": 36,
+    "rate": 0.3611111111111111
+  },
+  "human_class_distribution": {
+    "cloud": 3,
+    "meander": 3,
+    "winding": 5,
+    "floral": 11,
+    "dragon": 6,
+    "geometric": 7
+  },
+  "class_confusion": {
+    "cloud": {
+      "n_human": 3,
+      "clip_en_top1": {
+        "winding": 1,
+        "dragon": 1,
+        "meander": 1
+      },
+      "clip_zh_top1": {
+        "dragon": 3
+      },
+      "en_recall": 0.0,
+      "zh_recall": 0.0,
+      "en_sample_hit": 0.3333333333333333,
+      "zh_sample_hit": 0.6666666666666666
+    },
+    "meander": {
+      "n_human": 3,
+      "clip_en_top1": {
+        "meander": 3
+      },
+      "clip_zh_top1": {
+        "meander": 3
+      },
+      "en_recall": 1.0,
+      "zh_recall": 1.0,
+      "en_sample_hit": 1.0,
+      "zh_sample_hit": 1.0
+    },
+    "winding": {
+      "n_human": 5,
+      "clip_en_top1": {
+        "floral": 1,
+        "winding": 3,
+        "dragon": 1
+      },
+      "clip_zh_top1": {
+        "floral": 1,
+        "dragon": 3,
+        "winding": 1
+      },
+      "en_recall": 0.6,
+      "zh_recall": 0.2,
+      "en_sample_hit": 0.8,
+      "zh_sample_hit": 0.4
+    },
+    "dragon": {
+      "n_human": 6,
+      "clip_en_top1": {
+        "dragon": 2,
+        "winding": 3,
+        "meander": 1
+      },
+      "clip_zh_top1": {
+        "dragon": 6
+      },
+      "en_recall": 0.3333333333333333,
+      "zh_recall": 1.0,
+      "en_sample_hit": 0.3333333333333333,
+      "zh_sample_hit": 1.0
+    },
+    "floral": {
+      "n_human": 11,
+      "clip_en_top1": {
+        "floral": 2,
+        "winding": 7,
+        "dragon": 1,
+        "meander": 1
+      },
+      "clip_zh_top1": {
+        "floral": 3,
+        "dragon": 6,
+        "winding": 2
+      },
+      "en_recall": 0.18181818181818182,
+      "zh_recall": 0.2727272727272727,
+      "en_sample_hit": 0.45454545454545453,
+      "zh_sample_hit": 0.36363636363636365
+    },
+    "geometric": {
+      "n_human": 7,
+      "clip_en_top1": {
+        "dragon": 1,
+        "meander": 2,
+        "winding": 4
+      },
+      "clip_zh_top1": {
+        "dragon": 1,
+        "meander": 5,
+        "winding": 1
+      },
+      "en_recall": 0.0,
+      "zh_recall": 0.0,
+      "en_sample_hit": 0.14285714285714285,
+      "zh_sample_hit": 0.14285714285714285
+    }
+  },
+  "per_sample": [
+    {
+      "idx": 0,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 1,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "meander",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 2,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "meander",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 3,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 4,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 5,
+      "is_noise": 0,
+      "human_hits": [
+        "cloud"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 6,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "winding",
+      "clip_zh": "meander",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 7,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "winding",
+      "clip_zh": "meander",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 8,
+      "is_noise": 0,
+      "human_hits": [
+        "meander"
+      ],
+      "clip_en": "meander",
+      "clip_zh": "meander",
+      "en_hit": true,
+      "zh_hit": true
+    },
+    {
+      "idx": 9,
+      "is_noise": 0,
+      "human_hits": [
+        "meander"
+      ],
+      "clip_en": "meander",
+      "clip_zh": "meander",
+      "en_hit": true,
+      "zh_hit": true
+    },
+    {
+      "idx": 10,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "meander",
+      "clip_zh": "cloud",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 11,
+      "is_noise": 0,
+      "human_hits": [
+        "meander"
+      ],
+      "clip_en": "meander",
+      "clip_zh": "meander",
+      "en_hit": true,
+      "zh_hit": true
+    },
+    {
+      "idx": 12,
+      "is_noise": 0,
+      "human_hits": [
+        "winding",
+        "floral"
+      ],
+      "clip_en": "floral",
+      "clip_zh": "floral",
+      "en_hit": true,
+      "zh_hit": true
+    },
+    {
+      "idx": 13,
+      "is_noise": 0,
+      "human_hits": [
+        "winding",
+        "floral"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": true,
+      "zh_hit": false
+    },
+    {
+      "idx": 14,
+      "is_noise": 1,
+      "human_hits": [],
+      "clip_en": "winding",
+      "clip_zh": "meander",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 15,
+      "is_noise": 0,
+      "human_hits": [
+        "winding",
+        "floral"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "winding",
+      "en_hit": true,
+      "zh_hit": true
+    },
+    {
+      "idx": 16,
+      "is_noise": 0,
+      "human_hits": [
+        "winding",
+        "floral"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": true,
+      "zh_hit": false
+    },
+    {
+      "idx": 17,
+      "is_noise": 0,
+      "human_hits": [
+        "winding",
+        "floral"
+      ],
+      "clip_en": "dragon",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 18,
+      "is_noise": 0,
+      "human_hits": [
+        "cloud",
+        "dragon"
+      ],
+      "clip_en": "dragon",
+      "clip_zh": "dragon",
+      "en_hit": true,
+      "zh_hit": true
+    },
+    {
+      "idx": 19,
+      "is_noise": 0,
+      "human_hits": [
+        "dragon",
+        "geometric"
+      ],
+      "clip_en": "dragon",
+      "clip_zh": "dragon",
+      "en_hit": true,
+      "zh_hit": true
+    },
+    {
+      "idx": 20,
+      "is_noise": 0,
+      "human_hits": [
+        "dragon"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": true
+    },
+    {
+      "idx": 21,
+      "is_noise": 0,
+      "human_hits": [
+        "dragon"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": true
+    },
+    {
+      "idx": 22,
+      "is_noise": 0,
+      "human_hits": [
+        "dragon"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": true
+    },
+    {
+      "idx": 23,
+      "is_noise": 0,
+      "human_hits": [
+        "cloud",
+        "dragon"
+      ],
+      "clip_en": "meander",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": true
+    },
+    {
+      "idx": 24,
+      "is_noise": 0,
+      "human_hits": [
+        "floral"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 25,
+      "is_noise": 0,
+      "human_hits": [
+        "floral"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 26,
+      "is_noise": 0,
+      "human_hits": [
+        "floral"
+      ],
+      "clip_en": "meander",
+      "clip_zh": "winding",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 27,
+      "is_noise": 0,
+      "human_hits": [
+        "floral"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "dragon",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 28,
+      "is_noise": 0,
+      "human_hits": [
+        "floral"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "floral",
+      "en_hit": false,
+      "zh_hit": true
+    },
+    {
+      "idx": 29,
+      "is_noise": 0,
+      "human_hits": [
+        "floral"
+      ],
+      "clip_en": "floral",
+      "clip_zh": "floral",
+      "en_hit": true,
+      "zh_hit": true
+    },
+    {
+      "idx": 30,
+      "is_noise": 0,
+      "human_hits": [
+        "geometric"
+      ],
+      "clip_en": "meander",
+      "clip_zh": "meander",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 31,
+      "is_noise": 0,
+      "human_hits": [
+        "geometric"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "meander",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 32,
+      "is_noise": 0,
+      "human_hits": [
+        "geometric"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "winding",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 33,
+      "is_noise": 0,
+      "human_hits": [
+        "geometric"
+      ],
+      "clip_en": "meander",
+      "clip_zh": "meander",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 34,
+      "is_noise": 0,
+      "human_hits": [
+        "geometric"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "meander",
+      "en_hit": false,
+      "zh_hit": false
+    },
+    {
+      "idx": 35,
+      "is_noise": 0,
+      "human_hits": [
+        "geometric"
+      ],
+      "clip_en": "winding",
+      "clip_zh": "meander",
+      "en_hit": false,
+      "zh_hit": false
+    }
+  ],
+  "gate": {
+    "threshold": 0.5,
+    "clip_en_pass": false,
+    "clip_zh_pass": false,
+    "verdict": "STOP"
+  }
+}

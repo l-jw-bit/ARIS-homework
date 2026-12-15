@@ -1,0 +1,37 @@
+% §3 Diagnostic Protocol
+
+\section{Diagnostic Protocol}
+\label{sec:method}
+
+We specify the protocol as it was registered before any result was inspected, so the reader can separate the design from the outcome.
+
+\paragraph{Setup.}
+We freeze a VQGAN tokenizer (f=16, codebook size $K{=}1024$, 256$\times$256 input $\to$ 16$\times$16$=$256 codes per crop) \citep{esser2021taming}.
+The mean reconstruction mean squared error over the corpus on normalized $[-1,1]$ inputs is 0.049 (median 0.040), confirming the encoder loads and decodes correctly; 448 of 1024 codes are used across the corpus.
+We fix a six-concept vocabulary $\cset = \{\text{cloud}, \text{meander}, \text{winding}, \text{dragon}, \text{floral}, \text{geometric}\}$, with English concept names used as CLIP prompts.
+
+\paragraph{Step 1: purity measurement.}
+For each crop $x$, the encoder assigns each latent grid position a code; this induces, for each code $k$, a multiset of activation patches $S_k$ with support $\nk = |S_k|$.
+Let $\nkc$ be the number of patches in $S_k$ assigned concept $c$ by the labeling oracle, and $\pk(c \mid k) = \nkc / \nk$ the estimated conditional concept distribution of code $k$.
+The top-1 purity of code $k$ is $\Pk = \max_c \pk(c \mid k)$, and the activation-weighted purity of the whole codebook is $\sum_k p(k)\,\Pk$, where $p(k) = \nk / \sum_{k'} \nk$ is the activation frequency of code $k$.
+The activation-weighted purity equals the accuracy of a classifier that predicts, for each patch, the majority concept of its code.
+
+\paragraph{Step 2: support-controlled null.}
+A high purity on a rare code is uninformative: a code activated on a single patch trivially has $\Pk{=}1$.
+We therefore compare the observed activation-weighted purity against a null distribution obtained by shuffling concept labels while holding the code grouping and the marginal concept frequencies fixed, over 20{,}000 permutations, reported at support thresholds $\nk \ge \{1,3,5,10\}$.
+The permutation unit is the patch; the code assignment and the label marginals are preserved exactly, so the null isolates whether codes concentrate concepts beyond what the label frequencies alone would produce.
+
+\paragraph{Step 3: human-validation gate.}
+The gate tests the labeling oracle itself.
+Two independent human annotators label each crop with a multi-label set over $\cset$ (a crop may belong to several concepts; the ``no-pattern'' noise class is recorded separately), and we report their inter-annotator Cohen's $\kappa$ as a check that the concept vocabulary is itself well-posed.
+The CLIP labeler is admitted only if its top-1 prediction, on the valid crops, is a member of the human label set for at least 50\% of the crops.
+This is the most lenient agreement criterion available to the labeler---any hit within the human's set counts---so a failure is meaningful.
+The 50\% threshold is a pre-registered operational minimum, not a claim that passing it would certify the oracle as adequate for fine-grained purity estimation; a stronger, uncertainty-aware gate belongs to a future protocol revision.
+
+\paragraph{Registration and reproducibility.}
+The decision rule, the six-concept vocabulary, the crop scale, the stop condition (human gate failure $\Rightarrow$ stop semantic interpretation), and the analysis scripts are recorded in the project repository and timestamped; the executable analysis is provided alongside the audit results.
+The null's permutation unit, the held-fixed quantities (code grouping and label marginals), and the nested support thresholds are all fixed above.
+
+\paragraph{Scope of the protocol.}
+We describe this as a \emph{reusable implementation and a documented application}, not as a novel statistical method: the underlying statistics ($\pk(c \mid k)$, top-1 purity, conditional entropy) appear in prior codebook-analysis work \citep{ding2024sgc,chan2024analyzing}.
+The protocol's value is operational---it makes oracle validation a prerequisite step and fixes the decision rule before results are seen.

@@ -1,0 +1,24 @@
+% §2 Related Work
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{What semantic structure do visual tokens encode?}
+A line of work probes whether discrete visual tokens carry recoverable semantics.
+SGC-VQGAN clusters codebook entries under segmentation-derived semantic guidance and reports that a standard VQGAN codebook is semantically scattered \citep{ding2024sgc}; SemHiTok reorganizes the codebook into semantic and pixel hierarchies to decouple the two \citep{chen2025semhitok}; and \citet{chan2024analyzing} measure the ``language'' of visual tokens by aligning each token to natural-language concepts.
+These studies take the concept assigner as given---a segmentation model or a vision-language model---and derive conclusions about code semantics from it.
+Our contribution is orthogonal: we ask whether the assigner is trustworthy before any such conclusion is drawn, and we make that check a pre-registered, reusable step.
+
+\paragraph{When do CLIP-derived labels fail to capture the intended concepts?}
+Zero-shot CLIP labels are known to degrade outside their pretraining distribution.
+\citet{huang2025cultureclip} show that CLIP struggles to distinguish visually similar but culturally distinct concepts, the exact regime occupied by fine-grained ornament motifs.
+\citet{yuksekgonul2022when} provide a diagnostic precedent: targeted probes reveal failures that aggregate vision-language benchmarks miss, motivating single-capability audits rather than benchmark-level claims.
+Our audit extends this tradition to a domain---Chinese ornaments---where the semantic distinctions are subtle and culturally specific, and where a CLIP failure would silently corrupt any downstream codebook-semantics measurement.
+
+\paragraph{Codebook collapse and utilization.}
+A separate and larger literature studies whether codes are \emph{used} at all---codebook collapse, low utilization, and dead entries---rather than whether used codes are \emph{semantically consistent} \citep{lu2026beyond,zheng2025group}.
+This work is adjacent but not overlapping: a codebook can be fully utilized while its codes remain semantically mixed, and our audit concerns the semantic labeler, not the utilization rate.
+We therefore compress this literature to a single mention and focus the paper on the labeling-oracle question it actually answers.
+
+Our positioning is that the three questions above are distinct, and that only the second---oracle validity---has been under-attended in codebook-semantics work.
+This paper fills that gap with a protocol whose output is an admission decision, not a semantic claim.

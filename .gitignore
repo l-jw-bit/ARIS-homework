@@ -1,0 +1,31 @@
+# ---- 大文件（超过 GitHub 100 MB 限制，未使用 LFS）----
+# VQGAN 预训练权重（914 MB），从官方 taming-transformers 发布页下载即可：
+#   https://heibox.uni-heidelberg.de/d/a7530b09fed84f80a887/
+assets/vqgan_imagenet_f16_1024.ckpt
+
+# ---- 第三方代码（含自带 .git，约 290 MB）----
+# taming-transformers，克隆自 https://github.com/CompVis/taming-transformers
+vendor/
+
+# ---- 沙箱与工具运行时目录 ----
+.sandbox-home/
+.sandbox-tmp/
+.claude/
+.aris/
+
+# ---- macOS ----
+.DS_Store
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- LaTeX 编译中间产物 ----
+paper/main.aux
+paper/main.bbl
+paper/main.blg
+paper/main.brf
+paper/main.fdb_latexmk
+paper/main.fls
+paper/main.log
+paper/main.out

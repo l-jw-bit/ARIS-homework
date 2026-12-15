@@ -1,0 +1,28 @@
+% §1 Introduction
+
+\section{Introduction}
+
+Discrete codebooks produced by vector quantization are routinely treated as semantically opaque: the standard framing is that individual codes are ``meaningless'' and that this semantic blindness is what makes generative models hard to control and edit \citep{esser2021taming,ding2024sgc}.
+A growing line of work seeks to make that opacity quantitative, by attaching a concept label to each code's activation region and reporting how ``pure'' or ``impure'' each code is \citep{ding2024sgc,chan2024analyzing}.
+Every one of these characterizations inherits its validity from a single hidden assumption: that the labeling oracle---almost always zero-shot CLIP \citep{radford2021clip}---correctly discriminates the concepts of interest.
+
+That assumption is rarely checked before the semantic claims are made.
+This matters most in fine-grained cultural domains, where concept categories are visually similar and are thinly represented in CLIP's pretraining distribution.
+Chinese ornament motifs---cloud (\emph{yunwen}), meander (\emph{huiwen}), winding-branch (\emph{chanzhi}), dragon (\emph{longwen}), floral (\emph{huahui}), and geometric (\emph{jihe})---are a case in point: they are strongly structured, semantically meaningful, and enumerable, which is exactly why they are attractive as a testbed, and exactly why a weak oracle would silently corrupt any downstream purity number.
+Prior work on CLIP's out-of-distribution behavior shows that it struggles precisely when concepts are visually similar but culturally distinct \citep{huang2025cultureclip}, and targeted diagnostic probes have exposed capabilities that aggregate evaluations miss \citep{yuksekgonul2022when}.
+
+We make the oracle the object of study rather than an unstated premise.
+We pre-register a three-step diagnostic: (i) measure activation-weighted code purity against a support-controlled permutation null; (ii) collect independent human multi-label annotations; and (iii) admit the CLIP labeler only if its top-1 agreement with the human labels clears a 50\% gate on valid crops.
+The gate is deliberately lenient toward CLIP---agreement counts a hit whenever the predicted class is anywhere in the human's label set---so a failure under this criterion is informative rather than adversarial.
+
+The audit returns a clear negative result, stated in the scope the evidence supports.
+\textbf{Both tested CLIP configurations failed the pre-registered acceptance gate on the evaluated sample:} English ViT-B/32 agrees on 10/27 (37.0\%, 95\% Wilson interval 21.5--55.8\%) and multilingual XLM-R on 13/27 (48.1\%, 30.7--66.0\%).
+The error structure is specific and reproducible: both models concentrate their predictions on a single dominant class (English onto \emph{winding}, 21/36; multilingual onto \emph{dragon}, 18/36), and the per-class recall of \emph{geometric} and \emph{cloud} is exactly 0\%---neither model ever predicts these two classes.
+The consequence is that the measured purity numbers (English 0.594 vs.\ null 0.591; multilingual 0.548 vs.\ null 0.518) cannot be interpreted as properties of the codes, because the instrument that produced them failed its own acceptance test.
+
+Our contributions are two-fold.
+First, we provide a reusable, pre-registered diagnostic protocol---measure, support-controlled null, human-validation gate---that any codebook-semantics study can run before trusting a CLIP-derived labeler in a new domain.
+Second, we document a concrete empirical audit: two fixed zero-shot CLIP configurations fall below a 50\% human-agreement gate on fine-grained Chinese ornament concepts, with geometric and cloud classes never predicted, and we characterize the resulting prediction concentration.
+We do not claim anything about whether the codebook ``has'' or ``lacks'' semantics; the failure of the labeler makes that question unanswerable with this instrument, which is the point the protocol exists to surface.
+
+The remainder of the paper situates this audit against prior work (\cref{sec:related}), specifies the protocol and the registration (\cref{sec:method}), reports the results in argument order (\cref{sec:experiments}), discusses what the negative result does and does not imply (\cref{sec:discussion}), and closes with limitations (\cref{sec:conclusion}).

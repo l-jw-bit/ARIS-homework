@@ -1,0 +1,111 @@
+% §4 Experiments / Main Results
+
+\section{Results}
+\label{sec:experiments}
+
+We report results in argument order: the human-validation gate first, then the error structure it reveals, then the consequence for purity interpretation.
+
+\subsection{The human-validation gate fails}
+\label{sec:gate}
+
+\textbf{Sample flow.}
+The corpus consists of 36 crops (6 concepts $\times$ 6 source images).
+Two independent annotators labeled each crop; the primary annotator marked 9 as noise (retrieval artifacts: a fish specimen, a bridge, a river bend, two djvu yearbook scans) under the registered rule, leaving 27 valid crops for agreement evaluation.
+A second, blinded annotator marked 7 as noise, agreeing on 7 of the 9 noise crops (Cohen's $\kappa{=}0.84$ for noise detection).
+The human label set covers all 27 valid crops (100\% coverage), with multi-label counts $[\text{floral}\,11, \text{geometric}\,7, \text{dragon}\,6, \text{winding}\,5, \text{meander}\,3, \text{cloud}\,3]$ (primary annotator).
+
+\textbf{Gate outcome.}
+English ViT-B/32 agrees with the human labels on 10/27 (37.0\%, 95\% Wilson interval 21.5--55.8\%) and multilingual XLM-R on 13/27 (48.1\%, 30.7--66.0\%), both below the pre-registered 50\% gate (\cref{fig:gate}).
+The verdict is a stop: both configurations fail the acceptance criterion on the evaluated sample.
+We report the interval explicitly because the observed rates do not, by themselves, establish a population-level below-threshold finding; they establish that the registered rule fired on this sample, which is what the protocol is designed to detect.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_gate_and_recall.pdf}
+  \caption{Overall CLIP top-1 vs.\ human-label agreement (valid crops, $n{=}27$) against the pre-registered 50\% gate, with 95\% Wilson intervals, and per-class recall (CLIP top-1 equals the human class). Both configurations fall below the gate. Per-class recall is 0\% for \emph{geometric} and \emph{cloud}: neither model ever predicts these classes, while \emph{meander} is the only class recalled at 100\% by both models.}
+  \label{fig:gate}
+\end{figure}
+
+\textbf{Robustness to annotation variation.}
+The stop verdict is insensitive to which annotator's labels define the ground truth and to how the two annotators are aggregated.
+Re-running the gate with the second annotator's labels alone gives 34.5\% (EN) and 41.4\% (ZH) on 29 valid crops; a union vote (a class counts as present if either annotator labels it) gives 44.4\% and 48.1\%, and an intersection vote (both must label it) gives 27.6\% and 41.4\%.
+All four ground-truth definitions remain below the 50\% gate.
+Inter-annotator Cohen's $\kappa$ is 0.84 on noise detection and 0.64 macro-averaged over the six concepts, but it collapses on \emph{cloud} ($\kappa{\approx}0$) and is weak on \emph{winding} ($\kappa{=}0.46$; \cref{tab:kappa}): the concept vocabulary is itself partly underspecified, independent of the CLIP failure.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lc}
+    \toprule
+    & Cohen's $\kappa$ \\
+    \midrule
+    Noise detection & 0.84 \\
+    meander & 0.84 \\
+    dragon & 0.89 \\
+    floral & 0.88 \\
+    geometric & 0.84 \\
+    winding & 0.46 \\
+    cloud & $-0.07$ \\
+    \midrule
+    macro (6 concepts) & 0.64 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Inter-annotator Cohen's $\kappa$ between the two annotators (36 crops). Agreement is strong on noise detection and on four of six concepts, but collapses on \emph{cloud} and is weak on \emph{winding}, indicating these two categories are themselves underspecified at the human level.}
+  \label{tab:kappa}
+\end{table}
+
+\subsection{Error structure: prediction concentration}
+\label{sec:errors}
+
+The failure is not diffuse misclassification; it is concentration on a single dominant class.
+English ViT-B/32 predicts \emph{winding} for 21/36 crops and \emph{meander} for 10/36, never predicting \emph{cloud} or \emph{geometric} (\cref{fig:counts}).
+Multilingual XLM-R predicts \emph{dragon} for 18/36 crops, never predicting \emph{geometric}.
+Per-class recall (CLIP top-1 equals the human class) is reported in \cref{tab:recall}: \emph{geometric} and \emph{cloud} are recalled at 0\% by both models, while \emph{meander} is the only class recalled at 100\% by both.
+The two models concentrate on \emph{different} dominant classes (English $\to$ \emph{winding}, multilingual $\to$ \emph{dragon}), so the failure is not a shared visual prior but a systematic misalignment with the human concept identity.
+
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    \multirow{2}{*}{Concept} & \multirow{2}{*}{Human $n$} & \multicolumn{2}{c}{Recall} & \multicolumn{2}{c}{Top-1 mode} \\
+    \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+    & & EN & ZH & EN & ZH \\
+    \midrule
+    meander & 3 & 100\% & 100\% & meander & meander \\
+    winding & 5 & 60\%  & 20\%  & winding & dragon \\
+    dragon  & 6 & 33\%  & 100\% & winding & dragon \\
+    floral  & 11 & 18\%  & 27\%  & winding & dragon \\
+    cloud   & 3 & 0\%   & 0\%   & --- & dragon \\
+    geometric & 7 & 0\%  & 0\%   & --- & meander \\
+    \bottomrule
+  \end{tabular}
+  \caption{Per-class recall of CLIP top-1 against human labels on 27 valid crops. Recall is the fraction of human-labeled crops of that class for which CLIP top-1 predicts the class exactly. ``---'' marks a class CLIP never predicts; its recall is exactly 0.}
+  \label{tab:recall}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_prediction_counts.pdf}
+  \caption{CLIP top-1 prediction counts over 36 crops. Both models concentrate on one dominant class (English $\to$ \emph{winding} 21/36; multilingual $\to$ \emph{dragon} 18/36) and never predict \emph{geometric}; English also never predicts \emph{cloud}.}
+  \label{fig:counts}
+\end{figure}
+
+\subsection{Consequence: we decline to interpret purity here}
+\label{sec:purity}
+
+Because the labeler failed its own acceptance test, we decline to interpret the purity statistics it produced as properties of the codes.
+For completeness we report them: activation-weighted purity is 0.594 (English) and 0.548 (multilingual), against support-controlled null means of 0.591 and 0.518 (permutation $p{=}0.43$ and $p{=}0.031$ at $\nk\ge 1$; \cref{tab:null} in the appendix).
+The English number is indistinguishable from the label-shuffled null, and the multilingual number's marginal deviation is driven by its 50\% concentration on \emph{dragon}.
+
+\paragraph{A human-grounded purity reference.}
+Stopping at the gate leaves open what a trustworthy labeler \emph{would} have measured, so we recompute activation-weighted purity with the annotators' labels in place of the CLIP top-1 label, propagating each crop's human label set to its patches (a patch counts toward concept $c$ whenever $c$ is in the crop's label set, matching the gate's ``any hit counts'' convention).
+Using the primary annotator's labels on the 27 valid crops, human purity is 0.463, significantly above a crop-permutation null that shuffles the 27 crop label sets among the valid crops only, holding code grouping and the label marginal fixed (null mean 0.444, $p{=}0.025$); a union vote over both annotators gives 0.540 (null 0.510, $p{=}0.0002$). CLIP purity recomputed on the same 27 valid crops is 0.587.
+We do not interpret the 0.463/0.587 gap as a directional calibration result. Because the human labels are crop-level and are propagated to patches under the ``any hit counts'' convention, the human and CLIP statistics do not share a validated patch-level target, so their ordering is not evidence about whether CLIP over- or under-states semantic concentration.
+What the numbers jointly establish is narrower: (i) both CLIP configurations fail the registered crop-level agreement gate, and (ii) a crop-label/code-histogram association persists above a crop-permutation null. Category-correlated backgrounds remain an unexcluded confound for the crop-permutation test, and the patch-permutation (CLIP) and crop-permutation (human) schemes do not supply a shared calibration contrast; we record these as limitations rather than resolving them in prose.
+
+This is the protocol working as intended: it blocks a garbage-in conclusion before it propagates into a claim about code semantics.
+
+We note one conceptual qualification for the protocol's precision: a low top-1 agreement does not by itself imply that every derived statistic is semantically empty.
+A consistent relabeling of classes---one that permutes class names uniformly---can destroy top-1 agreement while preserving the class \emph{partition} and thus the purity values.
+The gate supports the stop decision; it is not a proof that no semantic signal exists in the codes.

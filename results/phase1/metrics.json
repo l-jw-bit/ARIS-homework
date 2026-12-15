@@ -1,0 +1,35 @@
+{
+  "n_crops": 36,
+  "n_codes_per_crop": 256,
+  "codebook_size": 1024,
+  "n_used_codes": 448,
+  "code_utilization": 0.4375,
+  "activation_weighted_purity": 0.593654227510366,
+  "purity_mean": 0.5967903202306664,
+  "purity_median": 0.5882352941176471,
+  "concepts": [
+    "cloud",
+    "meander",
+    "winding",
+    "dragon",
+    "floral",
+    "geometric"
+  ],
+  "concept_zh": {
+    "cloud": "云纹",
+    "meander": "回纹",
+    "winding": "缠枝纹",
+    "dragon": "龙纹",
+    "floral": "花卉纹",
+    "geometric": "几何纹"
+  },
+  "clip_model": "ViT-B-32/openai",
+  "clip_label_counts": {
+    "cloud": 0,
+    "meander": 10,
+    "winding": 21,
+    "dragon": 3,
+    "floral": 2,
+    "geometric": 0
+  }
+}
