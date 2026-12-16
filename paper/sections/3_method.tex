@@ -19,7 +19,14 @@ The activation-weighted purity equals the accuracy of a classifier that predicts
 \paragraph{Step 2: support-controlled null.}
 A high purity on a rare code is uninformative: a code activated on a single patch trivially has $\Pk{=}1$.
 We therefore compare the observed activation-weighted purity against a null distribution obtained by shuffling concept labels while holding the code grouping and the marginal concept frequencies fixed, over 20{,}000 permutations, reported at support thresholds $\nk \ge \{1,3,5,10\}$.
-The permutation unit is the patch; the code assignment and the label marginals are preserved exactly, so the null isolates whether codes concentrate concepts beyond what the label frequencies alone would produce.
+The permutation unit is the crop: the crop-level label vector is permuted across crops, so every patch of a crop moves together with its label and the code assignment and the label marginals are preserved exactly.
+The null therefore isolates whether codes concentrate concepts beyond what the label frequencies alone would produce, at the granularity at which the labels were actually produced.
+
+\paragraph{Registration deviation: permutation unit.}
+The registration records the null as a label shuffle that preserves the code grouping and the label marginals, but does not fix the permutation unit; the analysis code permutes crop labels, and the unit was therefore fixed at implementation time rather than at registration.
+We state the implemented unit rather than presenting it as the registered design.
+The consequence is a coarser null than a patch-level permutation would give: because labels are assigned per crop, a patch-level permutation cannot be constructed without inventing within-crop label variation that the labeling oracle never produced.
+A crop-level permutation is the only shuffle consistent with the oracle, and we report it as such.
 
 \paragraph{Step 3: human-validation gate.}
 The gate tests the labeling oracle itself.
@@ -30,7 +37,7 @@ The 50\% threshold is a pre-registered operational minimum, not a claim that pas
 
 \paragraph{Registration and reproducibility.}
 The decision rule, the six-concept vocabulary, the crop scale, the stop condition (human gate failure $\Rightarrow$ stop semantic interpretation), and the analysis scripts are recorded in the project repository and timestamped; the executable analysis is provided alongside the audit results.
-The null's permutation unit, the held-fixed quantities (code grouping and label marginals), and the nested support thresholds are all fixed above.
+The null's permutation unit is disclosed above as an implementation-time choice rather than a registered one; the held-fixed quantities (code grouping and label marginals) and the nested support thresholds are as registered.
 
 \paragraph{Scope of the protocol.}
 We describe this as a \emph{reusable implementation and a documented application}, not as a novel statistical method: the underlying statistics ($\pk(c \mid k)$, top-1 purity, conditional entropy) appear in prior codebook-analysis work \citep{ding2024sgc,chan2024analyzing}.

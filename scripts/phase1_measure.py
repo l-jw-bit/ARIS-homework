@@ -143,9 +143,12 @@ def main():
     n_kc = np.zeros((1024, len(CONCEPTS)), dtype=np.int64)
     for i in range(N):
         kk = codes[i]
-        n_k[kk] += 1
+        # np.add.at: a code may repeat inside one crop, and plain ``n_k[kk] += 1``
+        # counts each repeated index only once, undercounting total activations
+        # (5547 instead of 36x256 = 9216).
+        np.add.at(n_k, kk, 1)
         # hard label (CLIP argmax)
-        n_kc[kk, clip_labels[i]] += 1
+        np.add.at(n_kc, (kk, clip_labels[i]), 1)
 
     with np.errstate(divide="ignore", invalid="ignore"):
         p_hat = n_kc / n_k[:, None]  # (1024, 6)  p̂(c|k)；n_k=0 行为 NaN

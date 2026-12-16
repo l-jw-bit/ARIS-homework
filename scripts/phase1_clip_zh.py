@@ -45,8 +45,9 @@ def compute_metrics(codes, labels, n_classes):
     n_k = np.zeros(1024, dtype=np.int64)
     n_kc = np.zeros((1024, n_classes), dtype=np.int64)
     for i in range(len(codes)):
-        n_k[codes[i]] += 1
-        n_kc[codes[i], labels[i]] += 1
+        # np.add.at: repeated codes inside one crop must each count as an activation.
+        np.add.at(n_k, codes[i], 1)
+        np.add.at(n_kc, (codes[i], labels[i]), 1)
     with np.errstate(divide="ignore", invalid="ignore"):
         p_hat = n_kc / n_k[:, None]
         P_k = np.nanmax(p_hat, axis=1)

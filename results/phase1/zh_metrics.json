@@ -1,8 +1,8 @@
 {
   "clip_model": "xlm-roberta-base-ViT-B-32/laion5b_s13b_b90k",
   "n_crops": 36,
-  "activation_weighted_purity": 0.5484045429962142,
-  "purity_mean": 0.5557453982688066,
+  "activation_weighted_purity": 0.5571831597222222,
+  "purity_mean": 0.5558095673165575,
   "clip_label_counts": {
     "cloud": 1,
     "meander": 11,
@@ -11,5 +11,6 @@
     "floral": 3,
     "geometric": 0
   },
-  "clip_vs_retrieval_accuracy": 0.3888888888888889
+  "clip_vs_retrieval_accuracy": 0.3888888888888889,
+  "n_activations": 9216
 }

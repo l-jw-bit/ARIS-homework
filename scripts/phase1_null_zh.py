@@ -19,19 +19,18 @@ SEED = 0
 
 
 def compute_stats(codes, labels, n_classes, support_thresh=1):
-    N = len(codes)
-    n_k = np.zeros(1024, dtype=np.int64)
+    # np.add.at: repeated codes inside one crop must each count as an activation.
+    n_k = np.bincount(codes.ravel(), minlength=1024).astype(np.int64)
     n_kc = np.zeros((1024, n_classes), dtype=np.int64)
-    for i in range(N):
-        kk = codes[i]
-        n_k[kk] += 1
-        n_kc[kk, labels[i]] += 1
+    np.add.at(n_kc, (codes.ravel(), np.repeat(labels, codes.shape[1])), 1)
     with np.errstate(divide="ignore", invalid="ignore"):
         p_hat = n_kc / n_k[:, None]
         P_k = np.nanmax(p_hat, axis=1)
     used = n_k >= support_thresh
     if used.sum() == 0:
         return float("nan"), float("nan")
+    # Denominator is the total activation count over ALL codes; the support
+    # threshold only restricts which codes enter the numerator.
     p_k = n_k / n_k.sum()
     act = float(np.sum(p_k[used] * P_k[used]))
     mean_pk = float(P_k[used].mean())

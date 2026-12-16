@@ -5,8 +5,8 @@
 
 \paragraph{Why a negative result is useful here.}
 The audit intercepts a failure that would otherwise propagate.
-Had the purity numbers (0.594 / 0.548) been reported without the gate, a reader could not tell whether they describe the codes or the labeler.
-The gate resolves the ambiguity for the decision to interpret: both configurations fail the registered crop-level agreement criterion, so we decline to interpret the CLIP purity numbers as properties of the codes. We additionally report a human-grounded statistic---purity recomputed with crop-level labels propagated to patches---which gives 0.463 above a crop-permutation null; because human labels were not collected at the patch level, we treat this as a crop-label/code-histogram association rather than a validated patch-level semantic reference, and we do not claim a directional calibration result from it.
+Had the purity numbers (0.612 / 0.557) been reported without the gate, a reader could not tell whether they describe the codes or the labeler.
+The gate resolves the ambiguity for the decision to interpret: both configurations fail the registered crop-level agreement criterion, so we decline to interpret the CLIP purity numbers as properties of the codes. We additionally report a human-grounded statistic---purity recomputed with crop-level labels propagated to patches---which does not separate from a crop-permutation null; because human labels were not collected at the patch level, we treat it as a crop-label/code-histogram association rather than a validated patch-level semantic reference, and we draw no directional calibration result from it.
 The failure that is established is specific: on the 27 valid crops the labeler never predicts two of the six classes and, by collapsing onto a dominant class, produces purity numbers that do not survive the gate.
 The finding is a negative diagnostic result about a specific instrument, not a claim about whether the codes carry semantics: two fixed CLIP configurations failed the registered acceptance criterion for this measurement, which is precisely the information a practitioner needs before choosing to rely on them.
 

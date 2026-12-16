@@ -18,7 +18,7 @@ The gate is deliberately lenient toward CLIP---agreement counts a hit whenever t
 The audit returns a clear negative result, stated in the scope the evidence supports.
 \textbf{Both tested CLIP configurations failed the pre-registered acceptance gate on the evaluated sample:} English ViT-B/32 agrees on 10/27 (37.0\%, 95\% Wilson interval 21.5--55.8\%) and multilingual XLM-R on 13/27 (48.1\%, 30.7--66.0\%).
 The error structure is specific and reproducible: both models concentrate their predictions on a single dominant class (English onto \emph{winding}, 21/36; multilingual onto \emph{dragon}, 18/36), and the per-class recall of \emph{geometric} and \emph{cloud} is exactly 0\%---on the 27 valid crops, neither model predicts these two classes.
-The consequence is that the measured purity numbers (English 0.594 vs.\ null 0.591; multilingual 0.548 vs.\ null 0.518) cannot be interpreted as properties of the codes, because the instrument that produced them failed its own acceptance test.
+The consequence is that the measured purity numbers (English 0.612 vs.\ null 0.607; multilingual 0.557 vs.\ null 0.542) cannot be interpreted as properties of the codes, because the instrument that produced them failed its own acceptance test.
 
 Our contributions are two-fold.
 First, we provide a reusable, pre-registered diagnostic protocol---measure, support-controlled null, human-validation gate---that any codebook-semantics study can run before trusting a CLIP-derived labeler in a new domain.

@@ -53,9 +53,11 @@ def purity_from_crop_labels(codes, labels, valid, n_classes=6):
     ci = {c: i for i, c in enumerate(CONCEPTS)}
     for i in valid:
         kk = codes[i]
-        n_k[kk] += 1
+        # np.add.at: repeated codes inside one crop must each count as an activation
+        # (plain ``n_k[kk] += 1`` counted 5547 activations instead of 9216).
+        np.add.at(n_k, kk, 1)
         for c in labels[i]:
-            n_kc[kk, ci[c]] += 1
+            np.add.at(n_kc, (kk, ci[c]), 1)
     with np.errstate(divide='ignore', invalid='ignore'):
         p_hat = n_kc / n_k[:, None]
         P_k = np.nanmax(p_hat, axis=1)

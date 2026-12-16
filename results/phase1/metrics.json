@@ -4,9 +4,9 @@
   "codebook_size": 1024,
   "n_used_codes": 448,
   "code_utilization": 0.4375,
-  "activation_weighted_purity": 0.593654227510366,
-  "purity_mean": 0.5967903202306664,
-  "purity_median": 0.5882352941176471,
+  "activation_weighted_purity": 0.6116536458333334,
+  "purity_mean": 0.6083887744948165,
+  "purity_median": 0.6,
   "concepts": [
     "cloud",
     "meander",
@@ -31,5 +31,6 @@
     "dragon": 3,
     "floral": 2,
     "geometric": 0
-  }
+  },
+  "n_activations": 9216
 }

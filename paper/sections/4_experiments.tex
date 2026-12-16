@@ -61,7 +61,7 @@ The failure is not diffuse misclassification; it is concentration on a single do
 English ViT-B/32 predicts \emph{winding} for 21/36 crops and \emph{meander} for 10/36, never predicting \emph{cloud} or \emph{geometric} (\cref{fig:counts}).
 Multilingual XLM-R predicts \emph{dragon} for 18/36 crops, never predicting \emph{geometric}.
 Per-class recall (CLIP top-1 equals the human class) is reported in \cref{tab:recall}: \emph{geometric} and \emph{cloud} are recalled at 0\% by both models, while \emph{meander} is the only class recalled at 100\% by both.
-The two models concentrate on \emph{different} dominant classes (English $\to$ \emph{winding}, multilingual $\to$ \emph{dragon}), so the failure is not a shared visual prior but a systematic misalignment with the human concept identity.
+The two models concentrate on \emph{different} dominant classes (English $\to$ \emph{winding}, multilingual $\to$ \emph{dragon}), which shows the two configurations are biased toward different classes; it does not by itself rule out a visual preference shared by both encoders.
 
 \begin{table*}[t]
   \centering
@@ -95,14 +95,14 @@ The two models concentrate on \emph{different} dominant classes (English $\to$ \
 \label{sec:purity}
 
 Because the labeler failed its own acceptance test, we decline to interpret the purity statistics it produced as properties of the codes.
-For completeness we report them: activation-weighted purity is 0.594 (English) and 0.548 (multilingual), against support-controlled null means of 0.591 and 0.518 (permutation $p{=}0.43$ and $p{=}0.031$ at $\nk\ge 1$; \cref{tab:null} in the appendix).
-The English number is indistinguishable from the label-shuffled null, and the multilingual number's marginal deviation is driven by its 50\% concentration on \emph{dragon}.
+For completeness we report them: activation-weighted purity is 0.612 (English) and 0.557 (multilingual), against support-controlled null means of 0.607 and 0.542 (permutation $p{=}0.19$ and $p{=}0.089$ at $\nk\ge 1$; \cref{tab:null} in the appendix).
+Neither number separates from its label-shuffled null at any support threshold.
 
 \paragraph{A human-grounded purity reference.}
 Stopping at the gate leaves open what a trustworthy labeler \emph{would} have measured, so we recompute activation-weighted purity with the annotators' labels in place of the CLIP top-1 label, propagating each crop's human label set to its patches (a patch counts toward concept $c$ whenever $c$ is in the crop's label set, matching the gate's ``any hit counts'' convention).
-Using the primary annotator's labels on the 27 valid crops, human purity is 0.463, significantly above a crop-permutation null that shuffles the 27 crop label sets among the valid crops only, holding code grouping and the label marginal fixed (null mean 0.444, $p{=}0.025$); a union vote over both annotators gives 0.540 (null 0.510, $p{=}0.0002$). CLIP purity recomputed on the same 27 valid crops is 0.587.
-We do not interpret the 0.463/0.587 gap as a directional calibration result. Because the human labels are crop-level and are propagated to patches under the ``any hit counts'' convention, the human and CLIP statistics do not share a validated patch-level target, so their ordering is not evidence about whether CLIP over- or under-states semantic concentration.
-What the numbers jointly establish is narrower: (i) both CLIP configurations fail the registered crop-level agreement gate, and (ii) a crop-label/code-histogram association persists above a crop-permutation null. Category-correlated backgrounds remain an unexcluded confound for the crop-permutation test, and the patch-permutation (CLIP) and crop-permutation (human) schemes do not supply a shared calibration contrast; we record these as limitations rather than resolving them in prose.
+Using the primary annotator's labels on the 27 valid crops, human purity is 0.485, which does not separate from a crop-permutation null that shuffles the 27 crop label sets among the valid crops only, holding code grouping and the label marginal fixed (null mean 0.483, $p{=}0.37$); a union vote over both annotators gives 0.547 (null 0.542, $p{=}0.27$). CLIP purity recomputed on the same 27 valid crops is 0.597.
+We therefore report no evidence that human-labelled purity exceeds a label-shuffled baseline, and we do not interpret the 0.485/0.597 gap as a directional calibration result. Because the human labels are crop-level and are propagated to patches under the ``any hit counts'' convention, the human and CLIP statistics do not share a validated patch-level target, so their ordering is not evidence about whether CLIP over- or under-states semantic concentration.
+What the numbers jointly establish is narrower: (i) both CLIP configurations fail the registered crop-level agreement gate, and (ii) a crop-label/code-histogram association is not distinguishable from a crop-permutation null. Category-correlated backgrounds remain an unexcluded confound for the crop-permutation test, and the crop-permutation schemes for CLIP and for the human labels do not supply a shared calibration contrast; we record these as limitations rather than resolving them in prose.
 
 This is the protocol working as intended: it blocks a garbage-in conclusion before it propagates into a claim about code semantics.
 
