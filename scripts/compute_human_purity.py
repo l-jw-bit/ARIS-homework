@@ -3,7 +3,8 @@
 """
 人类参照纯度（human-grounded purity reference）—— 回应 kill-argument P_3。
 
-问题：论文用 CLIP top-1 标签算的 activation-weighted purity (0.594 EN / 0.548 ZH)
+问题：论文用 CLIP top-1 标签算的 activation-weighted purity（修正前为 0.594 EN / 0.548 ZH；
+      计数 bug 修正后现为 0.612 EN / 0.557 ZH，修正说明见各脚本 np.add.at 处注释）
       从未与「人类标签算出的纯度」对照，因此无法判断「labeler 是 collapse 的来源」
       还是「codes 本身就不集中」。本脚本用已存在的人类标注（liu + wang，盲标）重算
       purity，并做 crop 级标签置换 null，回答「换标签后语义结论是否改变」。
@@ -138,7 +139,7 @@ def main():
     report('human_liu_singlelabel_19', act, mean_pk, n_used)
 
     # ---- CLIP 纯度对照 ----
-    # 全 36 crops（复现 0.594）
+    # 全 36 crops（复现 0.612；计数修正前为 0.594）
     clip_sets_full = [frozenset([CONCEPTS[clip_labels[i]]]) for i in range(N)]
     act, mean_pk, n_used = purity_from_crop_labels(codes, clip_sets_full, list(range(N)))
     report('clip_en_all36', act, mean_pk, n_used)

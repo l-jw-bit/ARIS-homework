@@ -28,7 +28,9 @@ We report the interval explicitly because the observed rates do not, by themselv
 
 \textbf{Robustness to annotation variation.}
 The stop verdict is insensitive to which annotator's labels define the ground truth and to how the two annotators are aggregated.
-Re-running the gate with the second annotator's labels alone gives 34.5\% (EN) and 41.4\% (ZH) on 29 valid crops; a union vote (a class counts as present if either annotator labels it) gives 44.4\% and 48.1\%, and an intersection vote (both must label it) gives 27.6\% and 41.4\%.
+Re-running the gate with the second annotator's labels alone gives 34.5\% (EN) and 41.4\% (ZH) on the 29 crops that annotator judged valid.
+A union vote (a class counts as present if either annotator labels it) gives 44.4\% and 48.1\% on the 27 valid crops, and an intersection vote (both must label it) gives 27.6\% and 41.4\% on the 29 crops neither annotator marked as noise.
+The two aggregated definitions therefore rest on different valid sets, because the union and the intersection are applied to the noise decision as well as to the concept labels; we report each rate against its own denominator rather than rescaling one to the other.
 All four ground-truth definitions remain below the 50\% gate.
 Inter-annotator Cohen's $\kappa$ is 0.84 on noise detection and 0.64 macro-averaged over the six concepts, but it collapses on \emph{cloud} ($\kappa{\approx}0$) and is weak on \emph{winding} ($\kappa{=}0.46$; \cref{tab:kappa}): the concept vocabulary is itself partly underspecified, independent of the CLIP failure.
 
